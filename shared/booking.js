@@ -50,5 +50,5 @@
     return { ok: true, draft: true };
   };
   window.Stan = { packs, promo, rub, slots, sameZone, validate, submit,
-    pair: { price: 2000, perPerson: 1000, minutes: 75 }, group: { perPerson: 1000, minutes: 75, min: 3, max: 5 }, solo: { minutes: 60 } };
+    pair: { price: 2000, perPerson: 1000, minutes: 75 }, group: { perPerson: 1000, minutes: 90, min: 3, max: 5 }, solo: { minutes: 60 } };
 })();

@@ -316,7 +316,7 @@ details p{padding:2px 0 18px calc(1.25*clamp(23px,2.1vw,32px));max-width:33em;fo
   <h3>Один на один, 60 минут</h3>
   <div id="solo"></div>
   <p class="foot" id="promo" hidden>Новогодние цены до 15 января 2027 года включительно.</p>
-  <h3>Вдвоём или в группе, 75 минут</h3>
+  <h3>Вдвоём 75 минут, в группе 90</h3>
   <div id="together"></div>
 </section>
 
@@ -396,7 +396,7 @@ details p{padding:2px 0 18px calc(1.25*clamp(23px,2.1vw,32px));max-width:33em;fo
 
 <div class="bar" id="bar"><p id="read-n"><b class="n">0</b><span><span id="unit">слов</span> уже<br>прочитано</span></p><p id="read-ru" hidden>Первое занятие<br>бесплатно</p><a class="cta" href="#time">Выбрать время</a></div>
 
-<script src="../shared/booking.js"></script>
+<script src="../shared/booking.js?v=2"></script>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], root=document.documentElement;
 root.classList.add('js');
@@ -492,7 +492,7 @@ const hints={pair:'Например, по будням после 18:00',group:'
 const setKind=k=>{kind=k;const r=form.elements.kind;[...r].forEach(x=>x.checked=x.value==(k=='other-time'?'trial':k));
   $('#when').hidden=k!='trial';$('#wish').hidden=k=='trial';$('#back').hidden=k!='other-time';
   if(k!='trial'){$('#wish label').textContent=wishes[k];$('#note').placeholder=hints[k]}
-  $('#intro').textContent=k=='pair'?'Вдвоём занимаемся 75 минут, онлайн. Напишите, когда удобно, и я отвечу.':k=='group'?'В группе занимаемся 75 минут, онлайн. Напишите, когда удобно, и я отвечу.':'Первое занятие бесплатное, онлайн.';
+  $('#intro').textContent=k=='pair'?'Вдвоём занимаемся 75 минут, онлайн. Напишите, когда удобно, и я отвечу.':k=='group'?'В группе занимаемся 90 минут, онлайн. Напишите, когда удобно, и я отвечу.':'Первое занятие бесплатное, онлайн.';
   error('note','');if(k=='pair'||k=='group')setPack();label()};
 const packName=()=>pack.lessons==1?'одно занятие':pack.lessons==5?'пакет на пять занятий':'пакет на десять занятий';
 const setPack=p=>{pack=p||null;$('#pack').hidden=!pack;
