@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English with Stan. Репетитор английского онлайн</title>
+<meta name="description" content="Константин, репетитор английского. Занятия онлайн, один на один, в паре и в мини-группе. Первое занятие бесплатное.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F79AC0">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/com-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/com-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="stan.webp" as="image">
+<style>
+@font-face{font-family:Com;src:url(fonts/com-latin.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Com;src:url(fonts/com-cyrillic.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:Com;src:url(fonts/com-rub.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+20BD}
+
+:root{--ink:#17205E;--paper:#fff;--none:#F79AC0;--exams:#FF6B47;--school:#FFC81F;--travel:#6CC3FA;--conversation:#A5DA3E;--myself:#4BD0C0;
+  --field:var(--none);--pad:16px;--fs:min(calc((100vw - 32px)/3.42),13.4svh);--barH:68px}
+[data-goal=exams]{--field:var(--exams)}[data-goal=school]{--field:var(--school)}[data-goal=travel]{--field:var(--travel)}
+[data-goal=conversation]{--field:var(--conversation)}[data-goal=myself]{--field:var(--myself)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-tap-highlight-color:transparent;overflow-anchor:none;scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:8px}
+body{font:450 17px/1.45 Com,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--barH) + env(safe-area-inset-bottom))}
+h1,h2,.big,.word,.for,.sentence,.footSay,.l1{font-weight:900;font-variation-settings:"FLAR" 100,"VOLM" 100;letter-spacing:-.022em}
+h2{font-size:clamp(38px,10.6vw,72px);line-height:.96;text-wrap:balance}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:2px}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ul{list-style:none}fieldset{border:0;min-width:0}
+img{display:block;max-width:none;height:auto}
+[hidden]{display:none!important}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;z-index:50;background:var(--ink);color:#fff;padding:14px 18px}.skip:focus{left:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;background:var(--ink);color:#fff;font-weight:700;font-size:18px;text-decoration:none;border:0;transition:transform .12s}
+.btn:active{transform:translateY(2px)}
+.link{min-height:48px;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:2px;font-weight:650}
+
+/* первый экран */
+.hero{position:relative;isolation:isolate;overflow:clip;background:var(--field);min-height:calc(100svh - var(--barH) - env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.flood{position:absolute;inset:0;z-index:-1}
+.head{display:flex;justify-content:space-between;align-items:center;padding:4px var(--pad) 0}
+.head a{display:inline-flex;align-items:center;min-height:44px}
+.brand{text-decoration:none;font-weight:800;font-size:18px}
+nav{display:flex;gap:18px}nav .wide{display:none}
+.intro{order:1;padding:0 var(--pad);font-size:17px;line-height:1.3;font-weight:560;text-wrap:balance}
+.stage{order:2;position:relative;flex:1;display:grid;grid-template-rows:auto minmax(calc(var(--fs)*.98),1fr) auto;padding:8px 0 0}
+h1{display:contents}
+.l1{grid-row:1;font-size:var(--fs);line-height:.85;padding:0 var(--pad)}
+.l1 span{display:block}
+.for{grid-row:2;align-self:end;font-size:var(--fs);line-height:.85;padding:0 var(--pad) calc(var(--fs)*.06)}
+.fig{position:absolute;inset:0;overflow:clip;pointer-events:none;--w:clamp(330px,59svh,520px);--top:calc(var(--fs)*1.44);--x:calc(100% - var(--pad) - var(--w)*.441)}
+.fig img{position:absolute;width:var(--w);left:calc(var(--x) - var(--w)*.34);top:calc(var(--top) - var(--w)*.4375)}
+.blank{grid-row:3;position:relative;margin:0 var(--pad);height:calc(var(--fs)*.94);background:var(--paper);overflow:hidden;text-align:left;display:block}
+.word{position:absolute;left:12px;bottom:0;white-space:nowrap;line-height:1;transform-origin:0 100%}
+.hint{position:absolute;left:32px;bottom:12px;font-size:17px;font-weight:560}
+.caret{position:absolute;left:14px;top:14%;bottom:14%;width:max(5px,calc(var(--fs)*.05));background:var(--ink);animation:caret 1.1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.filled .hint,.filled .caret{display:none}
+.tiles{order:3;display:grid;grid-template-columns:repeat(6,1fr);margin-top:14px}
+.tile{grid-column:span 2;min-height:clamp(58px,9svh,76px);padding:6px 12px;text-align:left;background:none;border-top:3px solid var(--ink);display:flex;flex-direction:column;justify-content:center;line-height:1.15}
+.tile:nth-child(n+4){grid-column:span 3}.tile:not(:nth-child(3n+1)){border-left:3px solid var(--ink)}
+.tile b{font-weight:850;font-size:21px;font-variation-settings:"FLAR" 100,"VOLM" 60;letter-spacing:-.01em}
+.tile span{font-size:17px}
+.tile[aria-pressed=true]{background:var(--ink);color:#fff}
+.tile:focus-visible{outline-offset:-6px}.tile[aria-pressed=true]:focus-visible{outline-color:#fff}
+.chosen .stage{flex:none;grid-template-rows:auto calc(var(--fs)*.98) auto}
+.answer{order:4;flex:1;min-height:264px;padding:16px var(--pad) 18px;border-top:3px solid var(--ink)}
+.answer .t{font-weight:800;font-size:min(4.85vw,21px);line-height:1.2;margin-bottom:8px;text-wrap:balance}
+.answer{position:relative}.answer .say{padding-right:128px;min-height:92px}.thing{position:absolute;right:var(--pad);top:auto;bottom:calc(100% - 118px);height:128px;width:auto;pointer-events:none;transform-origin:50% 100%}
+.thing[data-k=school],.thing[data-k=conversation],.thing[data-k=myself]{height:auto;width:128px}.thing[data-k=school],.thing[data-k=myself]{right:0}
+.fmts{display:grid;grid-template-columns:1.25fr 1fr 1.1fr;gap:4px;margin-top:14px}
+.fmts button{display:flex;flex-direction:column;justify-content:space-between;gap:4px;min-height:52px;padding:8px 9px;background:#fff;text-align:left;line-height:1.1}
+.fmts b{font-weight:850;font-variation-settings:"FLAR" 100,"VOLM" 60}
+.fmts [aria-pressed=true]{background:var(--ink);color:#fff}
+.answer .f{margin-top:10px;font-weight:560}.answer .free{display:none}
+.heroCta{display:none}
+.wordIn{animation:wordIn .45s cubic-bezier(.2,.9,.25,1)}
+@keyframes wordIn{from{transform:translateY(105%)}}
+
+section{scroll-margin-top:0}
+.help,.who,.price,.rules{padding:54px var(--pad)}
+
+/* помощь: у каждого слова своё поле, выбранное становится чернильным */
+.help{padding-bottom:0}
+.help ul{margin-top:26px}
+.help li{padding:18px var(--pad) 22px;margin:0 calc(var(--pad)*-1);background:var(--c);transition:background .3s,color .3s}
+.help li button{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px;text-align:left;min-height:48px;width:100%}
+.help .big{font-size:min(11.2vw,64px);line-height:1}
+.help .ru{font-weight:750;font-size:18px}
+.help li p{margin-top:8px;max-width:34em}
+.help li{position:relative;overflow:clip;overflow-clip-margin:0;min-height:176px}
+.help li p{max-width:56%}
+.obj{position:absolute;right:var(--pad);bottom:0;height:122px;width:auto;pointer-events:none}
+[data-g=exams] .obj{height:148px;bottom:10px;right:26px}[data-g=travel] .obj{height:156px;bottom:8px;right:22px}
+[data-g=school] .obj{height:116px;right:0}[data-g=conversation] .obj{height:112px;bottom:10px}[data-g=myself] .obj{height:124px;right:0}
+[data-g=exams] .ru,[data-g=travel] .ru,[data-g=myself] .ru,[data-g=school] .ru,[data-g=conversation] .ru{flex-basis:100%}
+.help li.on{background:var(--ink);color:#fff}.help li.on button{color:var(--c)}.help li.on :focus-visible{outline-color:#fff}
+
+/* кто */
+.who{background:var(--ink);color:#fff;padding-top:0}
+.who .photo{display:block;width:calc(100% + var(--pad)*2);margin:0 calc(var(--pad)*-1) 48px;aspect-ratio:1;object-fit:cover;object-position:50% 25%}
+.whoText p{margin-top:18px;max-width:34em}
+.how{margin-top:54px}
+.path{margin-top:18px;font-weight:750;font-size:min(6.5vw,34px);line-height:1.28;letter-spacing:-.01em;text-wrap:pretty}
+.path mark{background:var(--field);color:var(--ink);padding:0 .2em .06em;margin:0 -.06em;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background .4s}
+
+/* отзыв */
+.review{background:var(--field);padding:54px var(--pad);transition:background .4s}
+.review blockquote{font-size:min(6.5vw,60px);line-height:1.16;font-weight:750;font-variation-settings:"FLAR" 100,"VOLM" 60;letter-spacing:-.018em;text-wrap:pretty;max-width:23em}
+.review p{margin-top:18px;font-weight:650;font-size:19px}
+/* цены */
+.solo>.btn{margin-top:14px;width:100%}
+.fmt{margin-top:40px}
+.fmt h3{font-size:min(10.6vw,56px);line-height:1;font-weight:900;font-variation-settings:"FLAR" 100,"VOLM" 100;letter-spacing:-.02em}
+.fmt .sub{margin-top:4px}
+.fmt .promo{margin-top:14px;max-width:34em}
+.rows{margin-top:14px}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:baseline;padding:14px 0;border-top:3px solid var(--ink);text-decoration:none}
+.row b{font-size:21px;font-weight:800;line-height:1.2}
+.row .sum{font-size:32px;font-weight:900;font-variation-settings:"FLAR" 60,"VOLM" 60;letter-spacing:-.02em;line-height:1;text-align:right}
+.row s{font-weight:450;font-size:17px;letter-spacing:0;font-variation-settings:normal}
+.row .meta{grid-column:1/-1}
+.row .go{grid-column:1/-1;justify-self:start;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:2px;font-weight:650}
+
+/* запись */
+.book{background:var(--field);transition:background .4s}
+.fields{padding:56px var(--pad) 8px;background:var(--field);transition:background .4s}
+.fields fieldset,.field{margin-top:26px}
+legend,.field label{font-weight:750;font-size:19px;margin-bottom:10px;display:block;padding:0}
+.opts{display:grid;gap:4px}
+.three{grid-template-columns:repeat(3,1fr)}.four{grid-template-columns:repeat(4,1fr)}
+.six{grid-template-columns:repeat(6,1fr)}.six .opt{grid-column:span 2}.six .opt:nth-child(n+4){grid-column:span 3}
+.opt{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:54px;padding:6px 10px;background:#fff;line-height:1.2;font-weight:600}
+.opt small{font-size:17px;letter-spacing:-.01em;font-weight:450}
+.opt input,.check input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.opt:has(:checked){background:var(--ink);color:#fff}
+.opt:has(:focus-visible),.check:has(:focus-visible){outline:4px solid var(--ink);outline-offset:3px;z-index:1}
+#channels .opt,#times .opt{align-items:center;text-align:center;padding:6px 2px}
+.check{position:relative;display:flex;gap:12px;align-items:center;min-height:52px;margin-top:14px;line-height:1.3}
+.check span::before{content:"";position:absolute;left:0;top:50%;width:28px;height:28px;margin-top:-14px;background:#fff}
+.check span{padding-left:42px}
+.check :checked+span::after{content:"";position:absolute;left:9px;top:50%;width:9px;height:16px;margin-top:-11px;border:solid var(--ink);border-width:0 4px 4px 0;transform:rotate(42deg)}
+.field input,.field textarea{width:100%;min-height:56px;padding:12px 14px;border:0;border-radius:0;background:#fff;font-size:18px;appearance:none;resize:vertical;display:block}
+.bad .field input,.isBad input,.isBad #times .opt{box-shadow:inset 0 0 0 3px var(--ink)}
+.err{font-weight:700}
+.err:not(:empty){background:#fff;color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink);padding:10px 14px;margin-top:-3px;line-height:1.3}
+#e-slot:not(:empty),#e-consent:not(:empty){margin-top:8px}#e-all:not(:empty){margin-top:14px}
+.kindNote,.pack{margin-top:18px}
+
+.final{padding:44px var(--pad) 56px}
+.finalNote{font-weight:650;margin-bottom:10px}
+.sentence{font-size:min(9.7vw,60px);line-height:1.22;text-wrap:pretty}
+.sentence{overflow-wrap:anywhere}.sentence>span{display:block}.nw{white-space:nowrap}
+.slotw{background:linear-gradient(#fff,#fff) 0 60%/100% 1.02em no-repeat;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone;text-decoration:none}
+.slotw.empty{background:#fff;display:inline-block;overflow:hidden;min-width:2.2em;height:max(1.02em,44px);line-height:max(1.02em,44px);vertical-align:-.28em;padding:0 12px}
+.slotw.empty span{display:inline-block;vertical-align:middle;position:relative;top:-5px;font:560 17px/1.3 Com,sans-serif;font-variation-settings:normal;letter-spacing:0;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:2px}
+.trans{margin-top:18px;font-size:18px;max-width:32em}
+.final .btn{margin-top:22px;width:100%;min-height:60px;font-size:20px}
+.done{position:relative;overflow:clip;padding:64px var(--pad) 0;outline:0}
+.done h2{font-size:min(10vw,64px)}
+.done .sentence{margin-top:24px;font-size:min(9.4vw,56px)}
+.said{margin-top:12px;font-size:18px;max-width:32em;font-weight:650}
+.draft{font-weight:800;margin:22px 0 8px;font-size:19px}
+.doneAct{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:18px}
+.doneText{position:relative;z-index:1}
+.doneFig{pointer-events:none;height:330px;position:relative;margin:24px calc(var(--pad)*-1) 0}
+.doneFig img{position:absolute;width:560px;top:-236px;left:-90px}
+
+/* правила и подвал */
+.ruleList{margin-top:24px}
+details{border-top:3px solid var(--ink)}
+summary{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:750;font-size:19px;line-height:1.25;cursor:pointer;list-style:none;padding:10px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(var(--ink) 0 0) center/100% 4px no-repeat,linear-gradient(var(--ink) 0 0) center/4px 100% no-repeat}
+[open]>summary::after{background-size:100% 4px,0 0}
+details p{padding:0 40px 20px 0;max-width:36em}
+.foot{background:var(--ink);color:#fff;padding:52px var(--pad) 44px}
+.footSay{font-size:min(17vw,120px);line-height:.95;margin-bottom:22px}
+.foot a{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
+.foot :focus-visible{outline-color:#fff}
+
+.bar{position:fixed;inset:auto 0 0;z-index:20;height:calc(var(--barH) + env(safe-area-inset-bottom));padding:0 8px env(safe-area-inset-bottom) var(--pad);background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:transform .25s,visibility .25s}
+.bar p{font-size:17px;line-height:1.2;font-weight:600;text-wrap:balance}
+.bar .btn{background:var(--field);color:var(--ink);transition:background .4s;padding:0 20px}
+.bar :focus-visible{outline-color:#fff}
+.bar.off{transform:translateY(100%);visibility:hidden}
+
+@media (min-width:700px) and (max-width:1079px){.fig{--w:clamp(600px,66svh,880px)}}
+/* компьютер */
+@media (min-width:1080px){
+  :root{--pad:clamp(32px,3.2vw,64px);--fs:min(calc((100vw - var(--pad)*2)/6.12),max(128px,calc((100svh - 447px)/1.96)));--barH:0px}
+  body{font-size:18px;padding-bottom:0}
+  .bar{display:none}
+  .btn{font-size:19px;min-height:58px;padding:0 30px}
+  .heroCta{display:inline-flex}
+  .hero{min-height:max(100svh,660px)}
+  .head{padding-top:10px}.brand{font-size:22px}nav{gap:32px}nav .wide{display:inline-flex}
+  .stage,.chosen .stage{flex:1;grid-template-rows:auto minmax(calc(var(--fs)*.17 + 245px),1fr) auto;grid-template-columns:auto 1fr;padding-top:0}
+  .l1{grid-column:1/-1;white-space:nowrap}.l1 span{display:inline}
+  .for{grid-row:3;padding-right:calc(var(--fs)*.12);padding-bottom:calc(var(--fs)*.02)}
+  .blank{grid-row:3;grid-column:2;margin-left:0;height:calc(var(--fs)*.94)}
+  .word{left:.1em}.caret{left:28px}.hint{left:58px;bottom:calc(var(--fs)*.12);font-size:22px}
+  .fig{--w:max(620px,92svh);--top:calc(var(--fs)*.6);--x:54%}
+  .intro,.answer{position:absolute;z-index:2;padding:0;border:0;min-height:0;left:var(--pad);top:calc(70px + var(--fs)*1.02);width:min(46vw,600px)}
+  .intro{font-size:26px;line-height:1.25}.intro .btn{margin-top:22px}.act{margin-top:14px}
+  .chosen .intro{display:none}
+  .answer .say{padding:0;min-height:0}
+  .thing,.thing[data-k]{right:var(--pad);bottom:calc(var(--fs)*.94);height:min(max(26svh,170px),max(170px,calc(100svh - var(--fs)*2 - 240px)));width:auto}
+  .thing[data-k=exams],.thing[data-k=travel]{height:min(max(36svh,215px),max(215px,calc(100svh - var(--fs)*2 - 165px)))}
+  .answer .t{font-size:26px;margin-bottom:4px}.answer .f{margin:0;line-height:1.3}.answer .free{display:block;font-weight:750}.act{display:flex;gap:20px;align-items:center}
+  .fmts{margin-top:12px}.fmts{grid-template-columns:repeat(3,1fr)}.fmts button{padding:7px 14px}.fmts button:hover:not([aria-pressed=true]){background:color-mix(in srgb,var(--field) 45%,#fff)}
+  .tiles{grid-template-columns:repeat(5,1fr);margin-top:28px}
+  .tile,.tile:nth-child(n+4){grid-column:auto;min-height:100px;padding:10px 20px}
+  .tile+.tile{border-left:3px solid var(--ink)}
+  .tile:first-child{padding-left:var(--pad)}
+  .tile b{font-size:clamp(24px,2.3vw,38px)}.tile span{font-size:18px}
+  .tile:hover:not([aria-pressed=true]){background:var(--c)}
+
+  .help,.price,.rules{padding:112px var(--pad)}.help{padding-bottom:0}
+  h2{font-size:clamp(52px,5.2vw,84px)}
+  .help ul{margin-top:48px}
+  .help li{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:40px;align-items:center;padding:14px var(--pad) 20px}
+  .help .big{font-size:clamp(64px,7.6vw,130px);line-height:1}.help .ru{font-size:22px}
+  .help li p{margin:0;font-size:21px;max-width:none}
+  .help li{min-height:196px;grid-template-columns:minmax(0,1fr) 300px 250px}.help li .obj,.help li[data-g] .obj{height:176px;right:var(--pad);bottom:10px}.help li[data-g=school] .obj{bottom:0}.help li[data-g=myself] .obj{right:0;bottom:0}
+  .review{padding:112px var(--pad)}.review blockquote{font-size:clamp(40px,4.2vw,68px)}.review p{font-size:22px}
+  .solo>.btn{width:auto;margin-top:22px}
+  .help li:not(.on) button:hover .big{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.1em;text-decoration-skip-ink:none}
+
+  .who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0}
+  .who .photo{width:100%;height:100%;min-height:640px;margin:0;aspect-ratio:auto}
+  .whoText{padding:88px var(--pad) 88px 72px;align-self:center}.whoText p{font-size:19px}
+  .how{grid-column:1/-1;margin:0;padding:96px var(--pad) 112px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 40px}
+  .path{margin:0;font-size:clamp(30px,3.1vw,52px)}
+
+  .formats{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px 72px;margin-top:52px}
+  .fmt{margin:0}.solo{grid-row:1/3}
+  .fmt h3{font-size:clamp(34px,3.6vw,56px)}.solo h3{font-size:clamp(64px,7.4vw,118px);margin-top:-.12em}
+  .solo .row{padding:22px 0}.solo .row b{font-size:28px}.solo .sum{font-size:52px}.solo s{font-size:20px}
+  .row:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.16em}
+
+  #form{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 72px;padding:112px var(--pad);align-items:start}
+  .fields{grid-column:2;grid-row:1;padding:0}.fields h2{font-size:clamp(34px,3vw,48px);line-height:1.05}
+  .final{grid-column:1;grid-row:1;position:sticky;top:40px;padding:0}
+  .finalNote{font-size:22px}.sentence{font-size:min(4.9vw,8.6svh,92px)}.slotw.empty{vertical-align:-.17em}.slotw.empty span{font-size:19px}
+  .trans{font-size:21px}.final .btn{width:auto;min-width:300px}
+  .done{padding:112px var(--pad);display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);min-height:760px}
+  .done h2{font-size:clamp(52px,5.2vw,84px)}.done .sentence{font-size:clamp(40px,4.2vw,68px)}
+  .doneFig{position:absolute;inset:0 0 0 auto;width:42%;height:auto;margin:0}
+  .doneFig img{width:1040px;top:auto;left:auto;right:-180px;bottom:-330px}
+
+  .rules{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 72px}.ruleList{margin:0}
+  .foot{padding:96px var(--pad) 72px;display:flex;justify-content:space-between;align-items:end;gap:40px}
+  .footSay{font-size:clamp(90px,13vw,210px);line-height:.85;margin:0}.foot p:last-child{max-width:20em}
+}
+@media (min-width:1080px){#form .sentence{font-size:min(4.2vw,7.2svh,84px)}.final{top:24px}.final .trans{font-size:18px;margin-top:12px}.final .btn{margin-top:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#book">Сразу к записи</a>
+
+<section class="hero" id="top">
+  <div class="flood" aria-hidden="true"></div>
+  <header class="head">
+    <a class="brand" href="#top" lang="en">English with Stan</a>
+    <nav aria-label="Разделы">
+      <a href="#price">Цены</a>
+      <a class="wide" href="#rules">Правила</a>
+      <a href="https://t.me/conSTANtin277353" target="_blank" rel="noopener">Telegram</a>
+    </nav>
+  </header>
+
+  <div class="stage">
+    <h1 lang="en" aria-label="I need English for">
+      <span class="l1"><span>I need</span> <span>English</span></span>
+      <span class="for">for</span>
+    </h1>
+    <div class="fig"><img src="stan.webp" width="960" height="1280" alt="Константин, репетитор английского" fetchpriority="high"></div>
+    <button class="blank" type="button" id="blank" aria-describedby="blankHint">
+      <span class="caret" aria-hidden="true"></span><span class="word" id="word" lang="en"></span>
+      <span class="hint" id="blankHint">Для чего вам английский?</span>
+    </button>
+  </div>
+
+  <div class="intro"><p>Я Константин, репетитор английского онлайн. Первое занятие бесплатное.</p><a class="btn heroCta" href="#book">Записаться</a></div>
+
+  <div class="tiles" id="tiles" role="group" aria-label="Для чего вам английский"></div>
+  <div class="answer" id="answer" hidden>
+    <div class="say" aria-live="polite"><p class="t" id="ansT"></p><p id="ansFirst"></p></div>
+    <img class="thing" id="thing" alt="">
+    <div class="fmts" id="fmts" role="group" aria-label="Как хотите заниматься"></div>
+    <div class="act"><a class="btn heroCta" href="#book">Записаться</a><p class="f" aria-live="polite"><span class="free">Первое занятие бесплатное.</span> <span id="ansFmt"></span></p></div>
+  </div>
+</section>
+
+<main>
+<section class="help" id="goals">
+  <h2>С чем помогаю</h2>
+  <ul id="helpList"></ul>
+</section>
+
+<section class="who" id="who">
+  <img class="photo" src="field.webp" width="860" height="930" loading="lazy" alt="Константин смеётся, за ним поле на закате">
+  <div class="whoText">
+    <h2>Сам учусь на&nbsp;английском</h2>
+    <p>Я студент НГЛУ им. Добролюбова в Нижнем Новгороде, программа <span lang="en">English for Cross-cultural Communication</span>. Преподаю на онлайн-платформе «Оксфорд», это не университет.</p>
+    <p>Можем провести занятие целиком на английском. Станет трудно, перейдём на русский.</p>
+  </div>
+  <div class="how">
+    <h2>Как всё идёт</h2>
+    <p class="path"><mark>Бесплатно знакомимся</mark>, и я определяю ваш уровень. Составляю план под вашу цель. Занимаемся в вашем темпе и по дороге правим план.</p>
+  </div>
+</section>
+
+<section class="review" aria-label="Отзыв">
+  <blockquote>Отличный преподаватель) Объясняет все очень понятно и простым языком. Уроки проходят продуктивно, задания интересные и современные, помогают реально разобраться в теме. Заниматься комфортно и есть индивидуальный подход)</blockquote>
+  <p>Отзыв ученика</p>
+</section>
+
+<section class="price" id="price">
+  <h2>Форматы и цены</h2>
+  <div class="formats" id="formats"></div>
+</section>
+
+<section class="book" id="book">
+  <form id="form" novalidate>
+    <div class="fields">
+      <h2 id="formTitle">Запись на бесплатное занятие</h2>
+      <fieldset id="goalSet"><legend>Для чего вам английский</legend><div class="opts six" id="goalOpts"></div></fieldset>
+      <fieldset class="kinds"><legend>Как хотите заниматься</legend><div class="opts three" id="kinds"></div></fieldset>
+      <p class="pack" id="pack" hidden></p>
+
+      <div id="slotBox">
+        <fieldset><legend>День</legend><div class="opts three days" id="days"></div></fieldset>
+        <fieldset id="timeSet"><legend id="timeLegend">Время</legend><div class="opts four" id="times"></div></fieldset>
+        <label class="check other"><input type="checkbox" id="other"><span>Нет подходящего времени</span></label>
+        <p class="err" id="e-slot" role="alert"></p>
+      </div>
+      <p class="kindNote" id="kindNote" hidden></p>
+      <div class="field" id="noteBox" hidden>
+        <label for="note" id="noteLabel">Когда вам удобно</label>
+        <textarea id="note" rows="2"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="name">Как вас зовут</label>
+        <input id="name" type="text" maxlength="40" autocomplete="name" aria-describedby="e-name">
+        <p class="err" id="e-name" role="alert"></p>
+      </div>
+      <fieldset><legend>Где вам ответить</legend><div class="opts four" id="channels"></div></fieldset>
+      <div class="field">
+        <label for="contact" id="contactLabel">Номер телефона</label>
+        <input id="contact" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="e-contact">
+        <p class="err" id="e-contact" role="alert"></p>
+      </div>
+      <label class="check"><input type="checkbox" id="consent" aria-describedby="e-consent"><span>Разрешаю использовать имя и контакт, чтобы ответить на мою заявку</span></label>
+      <p class="err" id="e-consent" role="alert"></p>
+    </div>
+
+    <div class="final">
+      <p class="finalNote">Ваша первая фраза</p>
+      <p class="sentence" id="sentence" lang="en"></p>
+      <p class="trans" id="trans"></p>
+      <button class="btn" type="submit" id="send">Записаться</button>
+      <p class="err" id="e-all" role="alert"></p>
+    </div>
+  </form>
+
+  <div class="done" id="done" hidden tabindex="-1">
+    <div class="doneText">
+      <h2 id="doneHi" lang="en"></h2>
+      <p class="sentence" id="doneSentence" lang="en"></p>
+      <p class="trans" id="doneTrans"></p>
+      <p class="said" id="said" hidden></p>
+      <p class="draft">Это черновик, запись пока никуда не отправлена.</p>
+      <p>Чтобы договориться уже сейчас, напишите мне в Telegram. Фраза с переводом уже будет в сообщении.</p>
+      <p class="doneAct"><a class="btn" id="tg" target="_blank" rel="noopener" href="https://t.me/conSTANtin277353">Написать в Telegram</a><button type="button" class="link" id="again">Изменить заявку</button></p>
+    </div>
+    <div class="doneFig" aria-hidden="true"><img src="stan.webp" width="960" height="1280" alt="" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="rules" id="rules">
+  <h2>Правила занятий</h2>
+  <div class="ruleList">
+    <details><summary>Перенести или отменить занятие</summary><p>Предупредите за 24 часа, и мы перенесём занятие. Если отменить позже, оно считается проведённым. Если отменяю я, переношу бесплатно.</p></details>
+    <details><summary>Болезнь и форс-мажор</summary><p>Напишите мне, договоримся.</p></details>
+    <details><summary>Сколько действует пакет</summary><p>Пять занятий нужно пройти за 6 недель, десять за 12 недель. Если не успеваете, срок можно продлить по договорённости.</p></details>
+    <details><summary>Возврат денег</summary><p>Деньги за неиспользованные занятия возвращаются по закону.</p></details>
+    <details><summary>Пропуск в мини-группе</summary><p>Занятие группы из-за одного пропуска не переносится. Место в группе остаётся за вами.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="footSay" lang="en">See you soon.</p>
+  <p>Константин, English with Stan. Занятия онлайн, время московское.<br><a href="https://t.me/conSTANtin277353" target="_blank" rel="noopener">Написать в Telegram</a></p>
+</footer>
+
+<div class="bar" id="bar"><p>Первое занятие бесплатное</p><a class="btn" href="#book">Записаться</a></div>
+
+<script src="../shared/booking.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), html = document.documentElement, S = window.Stan;
+const NB = '\u00a0', calm = matchMedia('(prefers-reduced-motion: reduce)');
+const TG = 'https://t.me/conSTANtin277353';
+
+const GOALS = {
+  exams: { en: 'exams', ru: 'экзамены', gen: 'для экзаменов', size: [367, 560],
+    first: 'Начнём с того, за что снимают баллы.',
+    help: 'ОГЭ и ЕГЭ: критерии, письмо, устная часть.' },
+  school: { en: 'school', ru: 'школа', gen: 'для школы', size: [635, 413],
+    first: 'Найдём пробелы и закроем их.',
+    help: 'Пробелы, оценки, ближайшая контрольная.' },
+  travel: { en: 'travel', ru: 'поездки', gen: 'для поездок', size: [409, 560],
+    first: 'Заранее проговорим всё, что понадобится в дороге.',
+    help: 'Разговоры в дороге и живые акценты, от Шотландии до Австралии.' },
+  conversation: { en: 'conversation', ru: 'общение', gen: 'для общения', size: [640, 552],
+    first: 'Говорить начнём на первом же занятии.',
+    help: 'Говорим с первого занятия, ошибаться нормально.' },
+  myself: { en: 'life', ru: 'жизнь, для себя', gen: 'для жизни', size: [640, 469],
+    first: 'Расскажете, где он вам нужен, и соберём план.',
+    help: 'Для работы, учёбы или просто для себя.' },
+};
+const FORMATS = {
+  solo:  { en: 'One-to-one', ru: 'Один на один', short: 'Один на один', acc: 'один на один' },
+  pair:  { en: 'With a partner', ru: 'В паре', short: 'В паре', acc: 'в паре' },
+  group: { en: 'In a small group', ru: 'В мини-группе', short: 'Мини-группа', acc: 'в мини-группе' },
+};
+const CHANNELS = {
+  phone: ['Телефон', 'Номер телефона', 'tel', 'tel'], telegram: ['Telegram', 'Ваш ник в Telegram', 'text', 'off'],
+  vk: ['VK', 'Ссылка на вашу страницу VK', 'text', 'off'], max: ['MAX', 'Номер телефона в MAX', 'tel', 'tel'],
+};
+const st = { goal: null, fmt: 'solo', slot: null, day: 0, other: false, name: '', channel: 'phone', pack: null };
+const days = S.slots();
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* имя латиницей для английской фразы: только само имя, без «мама Пети» */
+const firstName = n => n.split(/[^\p{L}\p{M}’'-]+/u).filter(Boolean)[0] || '';
+const TR = { а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'yo',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'kh',ц:'ts',ч:'ch',ш:'sh',щ:'shch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya' };
+const latin = n => n.trim().split(/\s+/).map(w => {
+  const l = w.toLowerCase().replace(/ий$/, 'y').replace(/ия$/, 'ia').replace(/ье/g, 'ye').replace(/[а-яё]/g, c => TR[c]);
+  return /[а-яё]/i.test(w) ? l.charAt(0).toUpperCase() + l.slice(1) : w;
+}).join(' ');
+
+/* фраза: части {t} это текст, {w} слово посетителя, {gap} пропуск */
+const enWhen = v => {
+  const d = new Date(v), o = { timeZone: 'Europe/Moscow' };
+  const wd = d.toLocaleDateString('en-GB', { ...o, weekday: 'long' }), dm = d.toLocaleDateString('en-GB', { ...o, day: 'numeric', month: 'long' });
+  const h = +d.toLocaleTimeString('en-GB', { ...o, hour: '2-digit', hour12: false }).slice(0, 2);
+  const tm = h === 12 ? 'noon' : `${h % 12 || 12}${NB}${h < 12 ? 'am' : 'pm'}`;
+  return `${wd}, ${dm.replace(' ', NB)}, at${NB}${tm}`;
+};
+const ruWhen = v => {
+  const d = new Date(v), o = { timeZone: 'Europe/Moscow' };
+  const wd = ['в воскресенье','в понедельник','во вторник','в среду','в четверг','в пятницу','в субботу'][new Date(v.slice(0, 10) + 'T12:00:00Z').getUTCDay()];
+  return `${wd}, ${d.toLocaleDateString('ru-RU', { ...o, day: 'numeric', month: 'long' })}, в${NB}${v.slice(11, 16)}`;
+};
+const phrase = (s = st) => {
+  const en = [], ru = [], nm = s.name.trim(), who = firstName(nm);
+  const add = (arr, ...p) => arr.push(...p);
+  add(en, { t: 'My name is ', s: 1 }, who ? { w: latin(who), end: '.' } : { gap: 'name', end: '.' });
+  if (who) ru.push(`Меня зовут ${nm}.`);
+  add(en, { t: ' I need English for ', s: 1 }, s.goal ? { w: GOALS[s.goal].en, end: '.' } : { gap: 'goal', end: '.' });
+  ru.push(s.goal ? `Мне нужен английский ${GOALS[s.goal].gen}.` : 'Мне нужен английский.');
+  add(en, { t: ' ', s: 1 }, { w: FORMATS[s.fmt].en, end: ', please.' });
+  ru.push(`${FORMATS[s.fmt].ru}, пожалуйста.`);
+  if (s.fmt === 'pair') { add(en, { t: ' Let’s agree on a time.', s: 1 }); ru.push('Давайте договоримся о времени.'); }
+  else if (s.fmt === 'group') { add(en, { t: ' Let me know when a group starts.', s: 1 }); ru.push('Напишите мне, когда начнёт заниматься группа.'); }
+  else if (s.other) { add(en, { t: ' Let’s find another time.', s: 1 }); ru.push('Давайте подберём другое время.'); }
+  else if (s.slot) { add(en, { t: ' Let’s meet on ', s: 1 }, { w: enWhen(s.slot), end: S.sameZone() ? '.' : ' Moscow time.' }); ru.push(`Давайте встретимся ${ruWhen(s.slot)}${S.sameZone() ? '' : ' по Москве'}.`); }
+  else add(en, { t: ' Let’s meet on ', s: 1 }, { gap: 'days', end: '.' });
+  return { en, ru: ru.join(' ') };
+};
+const text = p => { // без пустых мест: недописанное предложение не показываем
+  let s = p.en.map(x => (x.t || '') + (x.w || (x.gap ? '\u0001' : '')) + (x.end || '')).join('');
+  return s.replace('I need English for \u0001.', 'I need English.').replace(/(My name is|Let’s meet on) \u0001\.\s?/g, '').trim();
+};
+const glue = s => s.replace('I need', `I${NB}need`).replace('With a ', `With a${NB}`);
+const GAPS = { name: ['имя', '#name'], goal: ['для чего', '#goalOpts input'], days: ['день и время', '#days input:checked'] };
+const markup = p => p.en.map((x, i) => (x.s ? (i ? '</span>' : '') + '<span>' : '') + (x.t ? glue(x.t)
+  : x.w ? `<span class="slotw">${glue(esc(x.w))}</span>${x.end}`
+  : `<span class="nw"><a class="slotw empty" href="#book" data-gap="${x.gap}" lang="ru"><span>${GAPS[x.gap][0]}</span></a>${x.end}</span>`)).join('') + '</span>';
+
+const pic = k => `o-${k === 'myself' ? 'life' : k}.webp`;
+/* разметка из данных */
+$('#tiles').innerHTML = Object.entries(GOALS).map(([k, g]) => `<button type="button" class="tile" data-g="${k}" aria-pressed="false" style="--c:var(--${k})"><b lang="en">${g.en}</b><span>${g.ru}</span></button>`).join('');
+$('#helpList').innerHTML = Object.entries(GOALS).map(([k, g]) => `<li data-g="${k}" style="--c:var(--${k})"><button type="button" data-g="${k}" aria-pressed="false"><span class="big" lang="en">${g.en}</span><span class="ru">${g.ru}</span></button><p>${g.help}</p><img class="obj" src="${pic(k)}" width="${g.size[0]}" height="${g.size[1]}" alt="" loading="lazy"></li>`).join('');
+
+const packs = S.packs();
+const packRow = p => {
+  const name = p.lessons === 1 ? '1 занятие' : `${p.lessons} занятий`;
+  const meta = p.lessons === 1 ? 'Чтобы попробовать.' : `По ${S.rub(p.perLesson)} за занятие, пройти за ${p.weeks} недель.${p.lessons === 10 ? ' Самая низкая цена.' : ''}`;
+  return `<a class="row" href="#book" data-pack="${p.lessons}"><b>${name}</b><span class="sum">${p.isPromo ? `<s aria-label="обычная цена ${S.rub(p.regular)}">${S.rub(p.regular)}</s> ` : ''}${S.rub(p.price)}</span><span class="meta">${meta}</span></a>`;
+};
+const fmtHead = (k, sub) => `<h3>${FORMATS[k].short}</h3><p class="sub"><span lang="en">${FORMATS[k].en.toLowerCase()}</span>, ${sub}</p>`;
+$('#formats').innerHTML = `
+  <article class="fmt solo">${fmtHead('solo', `${S.solo.minutes} минут`)}<p class="promo">${S.promo() ? '<b>Новогодние цены до 15 января 2027 включительно.</b> ' : ''}Сначала бесплатное занятие, потом выбираете.</p><div class="rows">${packs.map(packRow).join('')}</div><a class="btn" href="#book">Начать с бесплатного занятия</a></article>
+  <article class="fmt">${fmtHead('pair', `${S.pair.minutes} минут`)}<div class="rows"><a class="row" href="#book" data-f="pair"><b>За двоих</b><span class="sum">${S.rub(S.pair.price)}</span><span class="meta">По ${S.rub(S.pair.perPerson)} с человека.</span><span class="go">Записаться вдвоём</span></a></div></article>
+  <article class="fmt">${fmtHead('group', `от ${S.group.min} до ${S.group.max} человек, ${S.group.minutes} минут`)}<div class="rows"><a class="row" href="#book" data-f="group"><b>С человека</b><span class="sum">${S.rub(S.group.perPerson)}</span><span class="meta">Группу набираю сам, можно прийти и своей компанией.</span><span class="go">Оставить заявку в группу</span></a></div></article>`;
+
+const opt = (name, v, html, on) => `<label class="opt"><input type="radio" name="${name}" value="${v}"${on ? ' checked' : ''}><span>${html}</span></label>`;
+$('#goalOpts').innerHTML = Object.entries(GOALS).map(([k, g]) => opt('goal', k, g.ru.replace(/^жизнь, /, '').replace(/^./, c => c.toUpperCase()))).join('');
+$('#fmts').innerHTML = Object.entries(FORMATS).map(([k, f]) => `<button type="button" data-f="${k}"><b lang="en">${f.en.toLowerCase()}</b><span>${f.short.toLowerCase()}</span></button>`).join('');
+$('#kinds').innerHTML = Object.entries(FORMATS).map(([k, f]) => opt('kind', k, f.short, k === 'solo')).join('');
+$('#days').innerHTML = days.map((d, i) => opt('day', i, `${d.weekday}<br><small>${d.label}</small>`, !i)).join('');
+$('#channels').innerHTML = Object.entries(CHANNELS).map(([k, c]) => opt('channel', k, c[0], k === 'phone')).join('');
+$('#timeLegend').textContent = S.sameZone() ? 'Время, московское' : 'Время по Москве, ниже ваше местное';
+const local = t => { // местное время и день недели, если дата другая
+  const d = new Date(t.value), iso = d.toLocaleDateString('sv-SE');
+  return t.local + (iso !== t.value.slice(0, 10) ? ', ' + d.toLocaleDateString('ru-RU', { weekday: 'short' }) : '');
+};
+const drawTimes = () => { $('#times').innerHTML = days[st.day].times.map(t => opt('time', t.value, t.label + (S.sameZone() ? '' : `<br><small>${local(t)}</small>`), st.slot === t.value)).join(''); };
+
+/* состояние → страница */
+let base = 0; // где у шрифта базовая линия при line-height 1
+const fit = () => {
+  const w = $('#word'), b = $('#blank'); if (!st.goal) return;
+  w.style.fontSize = '100px';
+  const wide = w.offsetWidth, H = b.clientHeight, desc = /[pqgyj]/.test(GOALS[st.goal].en), pad = innerWidth < 1080 ? 24 : H * .28;
+  const probe = document.createElement('i'); probe.style.cssText = 'display:inline-block;width:0;height:0'; w.append(probe);
+  base = (probe.getBoundingClientRect().bottom - w.getBoundingClientRect().top) / 100; probe.remove();
+  const fs = Math.min((b.clientWidth - pad) / wide * 100, H * (desc ? .9 : 1.04));
+  const cap = fs * .8, low = desc ? fs * .2 : 0; // высота выносных
+  w.style.fontSize = fs + 'px';
+  w.style.bottom = (H - cap - low) / 2 + low - (1 - base) * fs + 'px';
+};
+const draw = () => {
+  const p = phrase();
+  $('#sentence').innerHTML = markup(p); $('#trans').textContent = p.ru;
+  const g = st.goal;
+  document.querySelectorAll('[data-g][aria-pressed]').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === g));
+  document.querySelectorAll('#helpList li').forEach(l => l.classList.toggle('on', l.dataset.g === g));
+  document.querySelectorAll('[name=goal]').forEach(r => r.checked = r.value === g);
+  document.querySelectorAll('#fmts button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === st.fmt));
+  document.querySelectorAll('[name=kind]').forEach(r => r.checked = r.value === st.fmt);
+  const solo = st.fmt === 'solo';
+  $('#slotBox').hidden = !solo; $('#timeSet').hidden = $('#days').parentNode.hidden = st.other;
+  $('#formTitle').textContent = { solo: 'Запись на бесплатное занятие', pair: 'Заявка на занятия в паре', group: 'Заявка в мини-группу' }[st.fmt];
+  $('#kindNote').hidden = solo;
+  $('#kindNote').textContent = st.fmt === 'pair' ? 'Сначала бесплатно познакомимся. Время для пары подбираем вместе. Оставьте контакт, я напишу.' : 'Сначала бесплатно познакомимся. Группу набираю сам. Оставьте контакт, я напишу, когда соберутся хотя бы трое. Если у вас своя компания, напишите, сколько вас.';
+  $('#noteBox').hidden = solo && !st.other;
+  $('#noteLabel').textContent = st.fmt === 'group' ? 'Когда удобно и сколько вас, если знаете' : 'Когда вам удобно';
+  $('#pack').hidden = !(solo && st.pack);
+  if (st.pack) $('#pack').innerHTML = `Запомнил: вас интересует ${st.pack === 1 ? '1 занятие' : `пакет на ${st.pack} занятий`}. Обсудим после бесплатного. <button type="button" class="link" id="unpack">Убрать</button>`;
+};
+const cheapest = Math.min(...packs.map(p => p.perLesson));
+const FMTLINE = { solo: `${S.solo.minutes} минут, от ${S.rub(cheapest)} за занятие.`, pair: `${S.pair.minutes} минут, ${S.rub(S.pair.price)} за двоих.`, group: `От трёх человек, ${S.group.minutes} минут, по ${S.rub(S.group.perPerson)}.` };
+const drawAnswer = () => { const g = GOALS[st.goal]; $('#ansT').textContent = `Мне нужен английский ${g.gen}`; $('#ansFirst').textContent = g.first; drop(); $('#ansFmt').textContent = FMTLINE[st.fmt]; };
+/* предмет падает рядом со словом, когда выбрана цель */
+let shown = null;
+const drop = () => { if (shown === st.goal) return; shown = st.goal; const t = $('#thing'), home = matchMedia('(min-width:1080px)').matches ? $('.stage') : $('#answer'), [w, h] = GOALS[st.goal].size;
+  if (t.parentNode !== home) home.append(t);
+  t.width = w; t.height = h; t.dataset.k = st.goal; t.src = pic(st.goal);
+  if (!calm.matches) t.decode().catch(() => {}).then(() => t.animate([{ transform: 'translateY(-60px) rotate(-9deg)', opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'translateY(0) rotate(2deg)', offset: .7 }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.4,0,.5,1)' })); };
+addEventListener('load', () => Object.keys(GOALS).forEach(k => { new Image().src = pic(k); }));
+const setFmt = f => { st.fmt = f; if (f !== 'solo') st.other = $('#other').checked = false; draw(); if (st.goal) drawAnswer(); };
+
+const setGoal = (g, from, keep) => { // keep: элемент, который должен остаться на месте, если первый экран вырос
+  const keepAt = keep && keep.getBoundingClientRect().top;
+  const first = !st.goal, old = getComputedStyle(document.querySelector('.hero')).backgroundColor;
+  const moving = ['.for', '#blank', '#tiles'].map(s => $(s)), was = moving.map(m => m.getBoundingClientRect().top);
+  st.goal = g; html.dataset.goal = g;
+  $('#blank').classList.add('filled');
+  const w = $('#word'); w.textContent = GOALS[g].en; fit(); w.classList.remove('wordIn'); void w.offsetWidth; w.classList.add('wordIn');
+  $('h1').setAttribute('aria-label', `I need English for ${GOALS[g].en}`);
+  $('meta[name=theme-color]').content = getComputedStyle(html).getPropertyValue('--' + g).trim();
+  $('#answer').hidden = false; document.querySelector('.hero').classList.add('chosen'); drawAnswer(); draw();
+  if (keep) return scrollBy({ top: keep.getBoundingClientRect().top - keepAt, behavior: 'instant' });
+  // цвет разливается из нажатого слова
+  if (from && !calm.matches) {
+    const hero = $('.hero'), f = $('.flood'), r = from.getBoundingClientRect(), h = hero.getBoundingClientRect();
+    const at = `${r.left + r.width / 2 - h.left}px ${r.top + r.height / 2 - h.top}px`, c = getComputedStyle(hero).backgroundColor;
+    hero.style.background = old; f.style.background = c;
+    const a = f.animate([{ clipPath: `circle(0 at ${at})` }, { clipPath: `circle(150% at ${at})` }], { duration: 620, easing: 'cubic-bezier(.4,0,.2,1)' });
+    a.onfinish = a.oncancel = () => { hero.style.background = ''; f.style.background = ''; };
+  }
+  const over = $('#answer').getBoundingClientRect().bottom - (innerHeight - $('#bar').offsetHeight); // до анимации, иначе сдвиг попадёт в замер
+  if (first && !calm.matches) [...moving, ...(innerWidth < 1080 ? [$('#answer')] : [])].map((m, i) => [m, was[Math.min(i, 2)] - moving[Math.min(i, 2)].getBoundingClientRect().top]).forEach(([m, d]) => { if (d) m.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.3,.8,.3,1)' }); });
+  // на телефоне подвинуть экран ровно настолько, чтобы ответ был виден
+  if (from && innerWidth < 1080) requestAnimationFrame(() => {
+    if (over > 0) scrollBy({ top: over, behavior: calm.matches ? 'auto' : 'smooth' });
+  });
+};
+
+/* события */
+$('#tiles').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setGoal(b.dataset.g, b); });
+$('#helpList').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setGoal(b.dataset.g, null, b); });
+$('#blank').addEventListener('click', () => { const t = $('#tiles [aria-pressed=true]') || $('#tiles button'); t.focus({ focusVisible: true }); });
+$('#fmts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setFmt(b.dataset.f); });
+$('#formats').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; if (a.dataset.f) setFmt(a.dataset.f); else { st.pack = +a.dataset.pack; setFmt('solo'); } showForm(); });
+$('#form').addEventListener('click', e => { if (e.target.id === 'unpack') { st.pack = null; draw(); $('[name=kind]:checked').focus(); } });
+const goTo = t => { t.focus({ preventScroll: true }); t.closest('.field,.check,fieldset').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); };
+$('#sentence').addEventListener('click', e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); goTo($(GAPS[a.dataset.gap][1])); } });
+$('#form').addEventListener('change', e => {
+  const { name, value, id } = e.target;
+  if (name === 'kind') return setFmt(value);
+  if (name === 'goal') return setGoal(value, null, e.target);
+  if (name === 'day') { st.day = +value; st.slot = null; drawTimes(); }
+  if (name === 'time') st.slot = value, setErr('slot');
+  if (id === 'other') { st.other = e.target.checked; setErr('slot'); }
+  if (id === 'consent' && e.target.checked) setErr('consent');
+  if (name === 'channel') { const c = CHANNELS[value], i = $('#contact'), same = c[2] === 'tel' && i.type === 'tel'; st.channel = value; $('#contactLabel').textContent = c[1]; i.type = c[2]; i.inputMode = c[2]; i.autocomplete = c[3]; if (!same) i.value = ''; setErr('contact'); }
+  draw();
+});
+$('#name').addEventListener('input', e => { st.name = e.target.value; if (st.name.trim().length > 1) setErr('name'); draw(); });
+$('#contact').addEventListener('input', () => setErr('contact'));
+
+const setErr = (k, m = '') => { $('#e-' + k).textContent = m; const el = { name: '#name', contact: '#contact', consent: '#consent', slot: '#times' }[k]; const n = $(el); n.closest('.field,.check,#slotBox').classList.toggle('isBad', !!m); m ? n.setAttribute('aria-invalid', 'true') : n.removeAttribute('aria-invalid'); if (!m) $('#e-all').textContent = ''; };
+const extras = () => { // то, что не вошло во фразу: свой текст и пакет
+  const solo = st.fmt === 'solo', n = $('#noteBox').hidden ? '' : $('#note').value.trim();
+  return [n && `${st.fmt === 'group' ? 'Когда удобно и сколько нас' : 'Когда удобно'}: ${n.replace(/[.\s]+$/, '')}.`, solo && st.pack && (st.pack === 1 ? 'Интересует одно занятие, без пакета.' : `Интересует пакет на ${st.pack} занятий.`)].filter(Boolean).join(' ');
+};
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const solo = st.fmt === 'solo', data = { kind: solo ? (st.other ? 'other-time' : 'trial') : st.fmt, slot: solo && !st.other ? st.slot : null, name: st.name, channel: st.channel, contact: $('#contact').value,
+    note: extras(), consent: $('#consent').checked, phrase: text(phrase()) };
+  const send = $('#send'); send.setAttribute('aria-busy', 'true'); send.textContent = 'Проверяю';
+  const r = await S.submit(data); send.removeAttribute('aria-busy'); send.textContent = 'Записаться';
+  ['slot', 'name', 'contact', 'consent'].forEach(k => setErr(k, r.errors && r.errors[k]));
+  if (!r.ok) {
+    $('#e-all').textContent = 'Проверьте отмеченные поля.';
+    const k = ['slot', 'name', 'contact', 'consent'].find(k => r.errors[k]), t = k === 'slot' ? $('#times input') : $('#' + k);
+    goTo(t);
+    return;
+  }
+  const p = phrase();
+  $('#doneHi').textContent = `Nice to meet you, ${latin(firstName(st.name)) || 'you'}.`;
+  $('#doneSentence').innerHTML = text(p).replace(/\. /g, '.\n').split('\n').map(s => `<span>${glue(esc(s))}</span>`).join(' '); $('#doneTrans').textContent = p.ru;
+  const more = extras(); $('#said').textContent = more; $('#said').hidden = !more;
+  $('#tg').href = `${TG}?text=${encodeURIComponent([text(p), [p.ru, more].filter(Boolean).join(' ')].join('\n\n'))}`;
+  $('#form').hidden = true; $('#done').hidden = false; $('#done').focus({ preventScroll: true }); $('#book').scrollIntoView();
+});
+const showForm = () => { $('#done').hidden = true; $('#form').hidden = false; };
+$('#again').addEventListener('click', () => { showForm(); $('#book').scrollIntoView(); });
+
+new IntersectionObserver(es => es.forEach(e => $('#bar').classList.toggle('off', e.isIntersecting)), { rootMargin: '0px 0px -12% 0px' }).observe($('#book'));
+addEventListener('resize', fit); document.fonts.ready.then(fit);
+drawTimes(); draw();
+})();
+</script>
+</body>
+</html>

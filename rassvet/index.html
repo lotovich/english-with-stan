@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English with Stan: репетитор английского онлайн</title>
+<meta name="description" content="Константин, репетитор английского. Занятия онлайн: разговорный, школа, ОГЭ и ЕГЭ. Первое занятие бесплатно.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#a4b3c0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffd83d' d='M0 0h32v32H0z'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/as-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--sky:#a4b3c0;--haze:#dedcc6;--pale:#fff1b3;--sun:#ffd83d;--ink:#141d26;--err:#93150b;--pad:clamp(20px,4.6vw,88px);--disc:112px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--sun);color:var(--ink);font:500 20px/1.4 'Alegreya Sans',sans-serif;font-feature-settings:'lnum';-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul,fieldset,legend{margin:0;padding:0;border:0;min-width:0}
+ul{list-style:none}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2{font-weight:800;letter-spacing:-.022em;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(42px,6.4vw,112px)}
+
+/* английский = солнечный свет */
+/* высота маркера в em, поэтому зону нажатия (--tap) можно растить, не раздувая жёлтое */
+.en{background:linear-gradient(var(--m,var(--sun)),var(--m,var(--sun))) 0 calc(.134em + var(--tap,0px))/100% .984em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:var(--tap,0px) .12em;margin:0 -.04em;cursor:pointer}
+.en.ru{background:none;text-decoration:underline;text-decoration-color:var(--m,var(--sun));text-decoration-thickness:.12em;text-underline-offset:.16em;text-decoration-skip-ink:none}
+.all-ru .en{background:none;text-decoration:none;cursor:auto;padding:0;margin:0}
+.rus,.all-ru .mix{display:none}
+.all-ru .rus{display:inline}
+
+.cta{display:inline-block;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:22px;line-height:1.1;padding:20px 30px 22px;text-decoration:none;border-radius:4px;text-align:center;text-wrap:balance}
+.cta:hover{background:#000}
+.lnk{background:none;border:0;padding:12px 0;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:2px}
+.lnk:hover{text-decoration-thickness:4px}
+
+/* первый экран */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--sky)}
+.shot{position:relative;flex:1;padding:0 var(--pad) 40px;overflow:hidden}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 0}
+.top{position:relative;display:flex;align-items:center;gap:clamp(14px,3vw,44px);padding-top:18px}
+.name{font-weight:800;font-size:24px;letter-spacing:-.01em;margin-right:auto;white-space:nowrap}
+.top .lnk{white-space:nowrap}
+h1{position:relative;padding-top:clamp(16px,4.4vh,48px);font-size:clamp(42px,6.5vw,124px);max-width:8.6em}
+.go{padding:26px var(--pad) 28px;display:flex;align-items:center;justify-content:space-between;gap:40px}
+.go .cta{flex:none;white-space:nowrap}
+.go p span{display:block}
+.go p{font-size:clamp(24px,2.4vw,40px);line-height:1.15;text-wrap:balance}
+
+/* рассказ: небо светлеет, солнце поднимается */
+.dawn{position:relative;isolation:isolate;overflow-x:clip;background:var(--sun)}
+.read{position:relative;padding:clamp(20px,5vh,56px) var(--pad) 170px}
+.read:before{content:"";position:absolute;inset:0;background:linear-gradient(var(--sky) 0,var(--haze) 46%,var(--pale) 78%,var(--pale) calc(100% - 190px),var(--sun))}
+.tip,.story{position:relative;z-index:3}
+.tip{display:flex;flex-wrap:wrap;align-items:center;column-gap:.5em;margin-bottom:clamp(10px,3vh,32px)}
+.all-ru .tip span{display:none}
+.story p{font-size:clamp(28px,3.5vw,66px);line-height:1.26;letter-spacing:-.012em;text-wrap:pretty}
+.story p+p{margin-top:.9em}
+.col{position:absolute;z-index:1;pointer-events:none}
+.sun{width:var(--disc);height:var(--disc);border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center;line-height:1}
+.sun b{font-weight:800;font-size:calc(var(--disc)*.4);letter-spacing:-.03em}
+.sun span{font-size:calc(var(--disc)*.125)}
+.end{position:relative}
+.end h2,.end .say{position:relative;z-index:3}
+.end .en{background:none;padding:0;margin:0}
+.man{z-index:2;aspect-ratio:480/880;pointer-events:none}
+.man img{position:relative;display:block;width:100%;height:auto;filter:brightness(1.2) saturate(1.2)}
+.end .say p{font-size:clamp(22px,2vw,32px);line-height:1.25;text-wrap:balance}
+
+/* лист с ошибкой */
+.read .sheet{position:relative;z-index:3;margin:clamp(44px,9vh,96px) calc(var(--pad)*-1);padding:clamp(40px,8vh,84px) var(--pad) clamp(40px,8vh,80px);background:#fff}
+.ask,.why{font-size:clamp(20px,2vw,30px);line-height:1.3}
+.phrase{font-weight:800;font-size:clamp(56px,17.5vw,104px);line-height:1;letter-spacing:-.03em;margin:.22em 0 .26em -.06em}
+.phrase button{position:relative;background:none;border:0;padding:.06em .07em .1em;margin:0 -.02em 0 0;line-height:1;letter-spacing:inherit;border-radius:4px}
+.phrase:not(.ok) button:hover{background:var(--pale)}
+.phrase.ok button{cursor:default}
+.phrase .no{animation:no .3s}
+.phrase svg{position:absolute;left:-6%;top:22%;width:112%;height:66%;overflow:visible;fill:none;stroke:#d92b16;stroke-width:8;stroke-linecap:round;pointer-events:none}
+.phrase path{stroke-dasharray:1;stroke-dashoffset:0}
+.phrase.ok [data-x]{color:#8b9299}
+.why{min-height:2.6em;max-width:27em;text-wrap:pretty}
+/* рассвет над Лондоном */
+.scene{position:relative;z-index:0;margin:clamp(44px,9vh,96px) calc(var(--pad)*-1);background:#1d3150;overflow:hidden;height:min(128vw,74svh)}
+.scene video{display:block;width:100%;height:100%;object-fit:cover;object-position:57% 50%}
+/* отзыв */
+.said{background:var(--sky);padding:clamp(56px,11vh,120px) var(--pad)}
+.said blockquote{margin:0;font-weight:700;font-size:clamp(27px,3.5vw,60px);line-height:1.18;letter-spacing:-.018em;max-width:23em;text-wrap:pretty}
+.said p{margin-top:24px;font-size:clamp(20px,1.7vw,26px)}
+
+/* цены */
+.price{position:relative;background:#fff;padding:clamp(56px,11vh,120px) var(--pad) clamp(60px,12vh,130px)}
+.price .lead{margin-top:18px;font-size:clamp(20px,1.7vw,26px);line-height:1.32;max-width:29em;text-wrap:pretty}
+.price h3{font-weight:500;font-size:clamp(20px,1.7vw,26px)}
+.line{display:grid;text-decoration:none;color:inherit}
+.line .what{font-weight:800;letter-spacing:-.018em;line-height:1.05}
+.line .what span{background:linear-gradient(var(--sun),var(--sun)) 0 62%/0 82% no-repeat}
+.line .what span{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.14em}
+.line .cost{font-weight:800;letter-spacing:-.018em;line-height:1.05;white-space:nowrap}
+.line .cost s{font-size:.62em;font-weight:500;letter-spacing:0;margin-right:.3em;text-decoration-thickness:1.5px}
+.line .cost small{font-size:max(.5em,18px);font-weight:700;letter-spacing:0}
+.line .more{line-height:1.32}
+.line:hover .what span{background-size:100% 82%}
+
+/* запись */
+.book{background:var(--sun);padding:clamp(56px,11vh,120px) var(--pad) clamp(60px,10vh,110px);scroll-margin-top:0}
+.book .aside p{margin-top:18px;font-size:clamp(20px,1.7vw,26px);line-height:1.3}
+fieldset+fieldset,.f{margin-top:34px}
+legend,.f>label{display:block;font-weight:800;font-size:26px;line-height:1.15;letter-spacing:-.012em;margin-bottom:12px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative;display:block}
+.opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opt span{display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 17px 10px;background:#fff;border-radius:4px;font-weight:700;line-height:1.15}
+.opt small{font-size:16px;font-weight:500}
+.opt input:hover+span{background:#fff6cf}
+.opt input:checked+span{background:var(--ink);color:#fff}
+.opt input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+#days{display:grid;grid-template-columns:repeat(3,1fr)}
+#hours{margin-top:8px;display:grid;grid-template-columns:repeat(5,1fr)}
+#days .opt span{padding-inline:12px}
+#hours .opt span{padding-inline:2px;text-align:center}
+.f input,.f textarea{display:block;width:100%;min-height:58px;background:#fff;border:0;border-radius:4px;padding:14px 16px 16px;font-size:22px;line-height:1.25}
+.f textarea{min-height:100px;resize:vertical}
+.f ::placeholder{color:#5d6870;opacity:1}
+.f :focus-visible{outline-offset:0}
+#ways{margin-bottom:8px}
+.agree{position:relative;display:flex;gap:14px;align-items:flex-start;margin-top:30px;min-height:44px;font-size:18px;line-height:1.35;cursor:pointer}
+.agree input{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:44px;margin:-6px;border:6px solid transparent;background:#fff;background-clip:padding-box;border-radius:10px;cursor:pointer}
+.agree input:checked{background:var(--ink) padding-box url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 17l6 6L25 9' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E")}
+.agree [aria-invalid=true]{box-shadow:none;border-color:transparent;outline:3px solid var(--err);outline-offset:-9px}
+.err{color:var(--err);font-weight:700;margin-top:10px;line-height:1.25}
+.err:empty{display:none}
+[aria-invalid=true]{box-shadow:0 0 0 3px var(--err)}
+.pack{margin-bottom:26px;line-height:1.35}
+.pack .lnk{margin:-12px 0}
+.send{width:100%;margin-top:28px;font-size:23px}
+.send[disabled]{opacity:.75;cursor:progress}
+.note{margin-top:14px;font-size:18px}
+.done h3{font-size:clamp(38px,4.6vw,76px);font-weight:800;letter-spacing:-.022em;line-height:1.02;text-wrap:balance}
+.done h3:focus{outline:none}
+.done p{margin-top:20px;font-size:clamp(21px,1.7vw,26px);line-height:1.35}
+.done .en,.hello .en{--m:#fff}
+.done .draft{font-weight:700}
+
+/* правила и контакты */
+.rules{background:#fff;padding:clamp(40px,8vh,90px) var(--pad) clamp(50px,9vh,100px)}
+.rules h2{font-size:clamp(36px,4.6vw,76px)}
+details summary{font-weight:700;font-size:clamp(23px,2.1vw,32px);line-height:1.2;padding:11px 0 11px 1.25em;position:relative;cursor:pointer;list-style:none;min-height:48px}
+summary::-webkit-details-marker{display:none}
+summary:before,summary:after{content:"";position:absolute;left:0;top:calc(11px + .62em);width:.68em;height:3px;background:var(--ink)}
+summary:after{transform:rotate(90deg)}
+[open]>summary:after{transform:none}
+summary:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+details p{padding:2px 0 18px calc(1.25*clamp(23px,2.1vw,32px));max-width:33em;font-size:clamp(20px,1.6vw,24px);line-height:1.38}
+.hello{padding:clamp(40px,8vh,90px) var(--pad) clamp(40px,7vh,80px)}
+.hello .en{line-height:1.12}
+.tg{display:inline-block;margin-top:26px;font-weight:800;font-size:clamp(31px,4.4vw,72px);letter-spacing:-.018em;line-height:1.1;padding:6px 0 10px;text-decoration-thickness:.07em;text-underline-offset:.14em}
+.who{margin-top:clamp(36px,7vh,70px);font-size:18px;max-width:34em}
+
+/* нижняя панель телефона */
+.bar{display:none}
+
+@media(min-width:900px){
+  :root{--disc:clamp(130px,13vw,240px)}
+  /* справа настоящее фото без достроенного фона, слева небо; заголовок переходит с одного на другое */
+  .hero{position:relative}
+  .shot{position:static;overflow:visible}
+  .shot img{inset:0 0 0 auto;width:56%;object-position:60% 0}
+  .go{position:relative;flex-direction:column;align-items:flex-start;gap:28px;width:44%;padding:0 0 clamp(32px,6vh,64px) var(--pad)}
+  .go p{font-size:clamp(20px,2.15vw,38px)}
+  .story{max-width:73%}
+  .story p{max-width:20em}
+  .col{top:0;right:var(--pad);width:var(--disc);bottom:calc(var(--scene)*.625 - var(--disc)/2)}
+  .sun{position:sticky;top:13vh}
+  .sun.set{position:absolute;top:auto;bottom:0}
+  .dawn{--scene:clamp(560px,min(96vh,72vw),1000px)}
+  .end{height:var(--scene);padding:4vh var(--pad) 0}
+  .end h2{font-size:clamp(64px,8.6vw,164px);max-width:5.6em}
+  .end .say{margin-top:36px;max-width:26vw;min-width:330px}
+  .end .say .cta{margin-top:26px}
+  .man{position:absolute;right:var(--pad);bottom:0;height:80%}
+
+  .read .sheet{width:calc(73% + var(--pad)*2);margin-right:0}
+  .phrase{font-size:clamp(76px,8.4vw,168px);white-space:nowrap;letter-spacing:-.035em}
+  .scene{height:min(56.25vw,88vh)}.scene video{object-position:50% 60%}
+  .price h2{max-width:7em}
+  .head{display:grid;grid-template-columns:7fr 5fr;gap:40px;align-items:end}
+  .price h3{margin:clamp(44px,8vh,84px) 0 6px}
+  .line{grid-template-columns:4.7fr 2.8fr 4.5fr;column-gap:32px;align-items:baseline;padding:.42em 0;font-size:clamp(36px,3.9vw,68px)}
+  .line .more{font-size:clamp(20px,1.55vw,25px)}
+  .price .foot{margin-top:34px}
+
+  .book{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,7vw,130px);align-items:start}
+  .aside{position:sticky;top:8vh}
+  .form{max-width:680px}
+  .aside[hidden]+.form{grid-column:1/-1;max-width:900px}
+  .done h3{font-size:clamp(56px,6.4vw,112px)}
+  .rules{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,7vw,130px)}
+  .hello{display:grid;grid-template-columns:7fr 5fr;gap:clamp(40px,5vw,90px);align-items:end}
+  .hello .tg{margin-top:0;font-size:clamp(34px,3.7vw,66px)}
+  .hello .who{margin-top:16px;font-size:20px}
+}
+@media(max-width:899px){
+  .shot{padding-bottom:0}
+  .shot img{object-position:80% 0;height:max(114%,770px)}
+  .top{padding-top:6px}.name{font-size:20px}.top .lnk{font-size:18px}
+  h1{padding-top:8px;font-size:clamp(38px,11.2vw,72px);max-width:7em}
+  .go{flex-direction:column;align-items:stretch;gap:14px;padding-block:16px 20px}
+  .go p{font-size:22px;line-height:1.2}
+  .tip{font-size:17px}
+  #days .opt span{padding-inline:9px;font-size:18px;white-space:nowrap}
+  #kinds,#ways{display:grid;grid-template-columns:1fr 1fr}
+  #kinds .opt:first-child{grid-column:1/-1}
+  .go .cta{width:100%}
+  .story{--tap:6px}
+  .story p{line-height:1.45}
+  .story p+p{margin-top:.75em}
+  .dawn{--u:min(1vw,6px)}
+  .col{display:none}
+  .end{padding:0 var(--pad);overflow:hidden}
+  .end h2{font-size:clamp(46px,13.4vw,92px)}
+  .end .say{margin-top:18px;max-width:17em}
+  .end .say .cta{display:none}
+  .read{padding-bottom:110px}.read .sheet{margin-block:36px;padding-block:36px 26px}.scene{margin-block:36px!important}
+  .said{padding-block:48px 52px}.said p{margin-top:16px}.why{min-height:4em}
+  .man{position:relative;width:calc(68*var(--u));margin:calc(16*var(--u)) calc(2*var(--u)) calc(-22*var(--u)) auto}
+  .man:before{content:"";position:absolute;width:104%;aspect-ratio:1;left:56%;top:18%;transform:translate(-50%,-50%);border-radius:50%;background:#fff}
+  .price h3{margin-top:44px}
+  .line{padding-top:22px;column-gap:14px;grid-template-columns:1fr auto;align-items:baseline}
+  .line .what,.line .cost{font-size:clamp(28px,8vw,40px)}
+  .line .more{grid-column:1/-1;margin-top:5px;font-size:20px}
+  .price .foot{margin-top:30px}
+  .form{margin-top:36px}
+  .send{font-size:21px;padding-inline:12px}
+  .rules .list{margin-top:18px}
+  .hello{padding-bottom:110px}
+  .bar{position:fixed;z-index:9;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--sky);padding:9px 10px calc(9px + env(safe-area-inset-bottom)) 14px;transform:translateY(110%);visibility:hidden}
+  .bar.on{transform:none;visibility:visible}
+  .bar p{display:flex;align-items:center;gap:10px;font-size:17px;line-height:1.1}
+  .bar b{flex:none;display:grid;place-content:center;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ink);font-weight:800;font-size:22px;letter-spacing:-.02em}
+  .bar .cta{font-size:20px;padding:13px 18px 15px;white-space:nowrap}
+}
+@media(max-width:345px){.go{padding-block:12px 14px}.go p{font-size:17.5px!important}.go .cta{padding-block:15px 17px}.top .name{font-size:17px}.top .lnk{font-size:16px}}
+@media(max-width:379px){.go p{font-size:20px}#days .opt span{font-size:17px;padding-inline:8px}}
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  h1 .en{animation:dawn .9s .35s cubic-bezier(.3,.7,.2,1) backwards}
+  @keyframes dawn{from{background-size:0 .984em}}
+  .js .story .en{transition:background-size .7s cubic-bezier(.3,.7,.2,1)}
+  .js .story .en:not(.lit){background-size:0 .984em}
+  .line .what span{transition:background-size .3s}
+  .bar{transition:transform .25s,visibility .25s}
+  summary:after{transition:transform .2s}
+  .phrase path{animation:draw .38s cubic-bezier(.5,0,.3,1)}
+  @keyframes draw{from{stroke-dashoffset:1}}
+  @keyframes no{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <div class="shot">
+    <img src="img/field.webp" alt="Константин смеётся, стоя в поле на рассвете" width="960" height="1280" fetchpriority="high">
+    <div class="top"><span class="name" lang="en">English with Stan</span><a class="lnk" href="#price">Цены</a><button class="lnk lang" type="button">Всё по-русски</button></div>
+    <h1><span class="mix">К концу этой страницы вы будете читать <span class="en" data-ru="по-английски">in&nbsp;English</span></span><span class="rus">Помогаю с английским школьникам и взрослым</span></h1>
+  </div>
+  <div class="go"><p><span>Константин, репетитор английского.</span> <span>Школа, ОГЭ и&nbsp;ЕГЭ, разговорный.</span> <span>Онлайн, первое занятие бесплатно.</span></p><a class="cta" href="#time">Выбрать время</a></div>
+</header>
+
+<main>
+<div class="dawn">
+  <section class="read" aria-label="О занятиях">
+    <p class="tip"><span>Жёлтое переводится по нажатию.</span></p>
+    <div class="story">
+      <p>Я Константин, студент НГЛУ имени Добролюбова. Все предметы у нас идут <span class="en" data-ru="на английском">in&nbsp;English</span>.</p>
+      <p>Преподаю на онлайн-платформе «Оксфорд», это не университет. Ученики там <span class="en" data-ru="разного возраста и уровня">of different ages and levels</span>.</p>
+      <p>Что-то упущено в школе? <span class="en" data-ru="Возвращаемся и закрываем пробелы.">We go back and fill the gaps.</span></p>
+      <p>Впереди ОГЭ или ЕГЭ? Смотрим, за что снимают баллы, и <span class="en" data-ru="тренируем письмо и устную часть">practise writing and speaking</span>.</p>
+    </div>
+    <div class="sheet">
+      <p class="ask" id="ask">Одно слово здесь лишнее. Какое?</p>
+      <p class="phrase" id="phrase" lang="en" role="group" aria-labelledby="ask"><button type="button">I</button> <button type="button" data-x>am</button> <button type="button">agree</button> <button type="button">with</button> <button type="button">you.</button></p>
+      <p class="why" id="why" aria-live="polite">Нажмите на него.</p>
+    </div>
+    <div class="story">
+      <p><span class="en" data-ru="Делать ошибки нормально.">It’s OK to make mistakes.</span> Разбираем их <span class="en" data-ru="по одной">one&nbsp;by&nbsp;one</span> и идём дальше.</p>
+      <p><span class="en" data-ru="Может быть, английский нужен вам для поездок, работы или учёбы.">Maybe you need English for travel, work or study.</span> Тогда <span class="en" data-ru="тренируем разговоры, которые вам пригодятся">we practise the conversations you’ll need</span>.</p>
+    </div>
+    <div class="scene" aria-hidden="true"><video id="london" muted playsinline preload="metadata" poster="img/london.webp" src="img/london.mp4" width="1440" height="810"></video></div>
+    <div class="story">
+      <p><span class="en" data-ru="В Лондоне, Эдинбурге и Сиднее говорят очень по-разному.">In London, Edinburgh and Sydney people speak very differently.</span> Слушаем <span class="en" data-ru="все эти акценты">all these accents</span>.</p>
+      <p><span class="en" data-ru="Всё занятие может идти на английском">The whole lesson can be in English</span>, а если станет трудно, <span class="en" data-ru="перейдём на русский">we can switch to Russian</span>.</p>
+    </div>
+  </section>
+  <div class="col" aria-hidden="true"><div class="sun" id="sun"><b class="n">0</b><span>слов</span></div></div>
+  <section class="end">
+    <h2><span class="mix"><span class="en" id="count" data-ru="Всё это было на английском">You’ve just read all of this in English</span></span><span class="rus">Начнём с того, что вам трудно</span></h2>
+    <div class="say"><p><span class="mix">Если где-то стало трудно, с этого места и начнём. На первом занятии определим уровень и составим план.</span><span class="rus">На первом занятии определим уровень и составим план.</span></p><a class="cta" href="#time">Выбрать время</a></div>
+    <div class="man"><img src="img/figure.webp" alt="" width="480" height="880" loading="lazy"></div>
+  </section>
+</div>
+
+<section class="said" aria-label="Отзыв">
+  <blockquote>Отличный преподаватель) Объясняет все очень понятно и простым языком. Уроки проходят продуктивно, задания интересные и современные, помогают реально разобраться в теме. Заниматься комфортно и есть индивидуальный подход)</blockquote>
+  <p>Отзыв ученика</p>
+</section>
+
+<section class="price" id="price">
+  <div class="head">
+    <h2>Про деньги по-русски</h2>
+    <p class="lead">Сначала бесплатное занятие, потом решаете. На сайте платить не нужно.</p>
+  </div>
+  <h3>Один на один, 60 минут</h3>
+  <div id="solo"></div>
+  <p class="foot" id="promo" hidden>Новогодние цены до 15 января 2027 года включительно.</p>
+  <h3>Вдвоём или в группе, 75 минут</h3>
+  <div id="together"></div>
+</section>
+
+<section class="book" id="time">
+  <div class="aside">
+    <h2>Когда вам удобно?</h2>
+    <p id="intro">Первое занятие бесплатное, онлайн.</p>
+  </div>
+  <div class="form">
+    <form id="form" novalidate>
+      <p class="pack" id="pack" hidden><span></span> <button class="lnk" type="button">Убрать</button></p>
+      <fieldset>
+        <legend>Хочу записаться</legend>
+        <div class="opts" id="kinds">
+          <label class="opt"><input type="radio" name="kind" value="trial" checked><span>на бесплатное занятие</span></label>
+          <label class="opt"><input type="radio" name="kind" value="pair"><span>вдвоём</span></label>
+          <label class="opt"><input type="radio" name="kind" value="group"><span>в группу</span></label>
+        </div>
+      </fieldset>
+      <fieldset id="when" aria-describedby="e-slot">
+        <legend>Время по Москве</legend>
+        <div class="opts" id="days" role="group" aria-label="День"></div>
+        <div class="opts" id="hours" role="group" aria-label="Время"></div>
+        <p class="err" id="e-slot" aria-live="polite"></p>
+        <button class="lnk" id="other" type="button">Нет подходящего времени</button>
+      </fieldset>
+      <div class="f" id="wish" hidden>
+        <label for="note"></label>
+        <textarea id="note" name="note" rows="3" aria-describedby="e-note"></textarea>
+        <p class="err" id="e-note"></p>
+        <button class="lnk" id="back" type="button">Выбрать из расписания</button>
+      </div>
+      <div class="f">
+        <label for="name">Меня зовут</label>
+        <input id="name" name="name" autocomplete="name" aria-describedby="e-name">
+        <p class="err" id="e-name"></p>
+      </div>
+      <fieldset class="f">
+        <legend>Со мной можно связаться</legend>
+        <div class="opts" id="ways">
+          <label class="opt"><input type="radio" name="channel" value="telegram" checked><span>в Telegram</span></label>
+          <label class="opt"><input type="radio" name="channel" value="vk"><span>в VK</span></label>
+          <label class="opt"><input type="radio" name="channel" value="max"><span>в MAX</span></label>
+          <label class="opt"><input type="radio" name="channel" value="phone"><span>по телефону</span></label>
+        </div>
+        <label class="vh" for="contact" id="contact-l"></label>
+        <input id="contact" name="contact" aria-describedby="e-contact">
+        <p class="err" id="e-contact"></p>
+      </fieldset>
+      <label class="agree"><input type="checkbox" name="consent" id="consent" aria-describedby="e-consent"><span>Даю согласие на обработку имени и контакта, чтобы Константин мог со мной связаться</span></label>
+      <p class="err" id="e-consent"></p>
+      <button class="cta send" id="send" type="submit"></button>
+      <p class="note">Это черновик сайта, расписание условное.</p>
+    </form>
+    <div class="done" id="done" hidden></div>
+  </div>
+</section>
+
+<section class="rules" id="rules">
+  <h2>Если что-то идёт не по плану</h2>
+  <div class="list">
+    <details><summary>Нужно перенести занятие</summary><p>Предупредите за 24 часа, и мы выберем другое время. Если написать позже, занятие считается проведённым.</p></details>
+    <details><summary>Занятие отменил преподаватель</summary><p>Если отменяю я, то переношу занятие бесплатно, на другое удобное вам время.</p></details>
+    <details><summary>Вы заболели или случился форс‑мажор</summary><p>Напишите мне, договоримся.</p></details>
+    <details><summary>Пропустили занятие в группе</summary><p>Оно не переносится, но место в группе остаётся за вами.</p></details>
+    <details><summary>Не успеваете пройти пакет</summary><p>На пять занятий есть 6 недель, на десять 12 недель. Если срок подходит к концу, напишите: продление согласуем.</p></details>
+    <details><summary>Хотите вернуть деньги</summary><p>Деньги за неиспользованные занятия возвращаются по закону.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="hello" id="contacts">
+  <h2><span class="en" data-ru="Остались вопросы? Напишите мне в Telegram.">Any questions? Message me on Telegram.</span></h2>
+  <div class="at"><a target="_blank" rel="noopener" class="tg" href="https://t.me/conSTANtin277353">@conSTANtin277353</a>
+  <p class="who">Константин, English with Stan. НГЛУ имени Добролюбова, Нижний Новгород, программа <span lang="en">English for Cross-cultural Communication</span>. Занятия только онлайн.</p></div>
+</footer>
+
+<div class="bar" id="bar"><p id="read-n"><b class="n">0</b><span><span id="unit">слов</span> уже<br>прочитано</span></p><p id="read-ru" hidden>Первое занятие<br>бесплатно</p><a class="cta" href="#time">Выбрать время</a></div>
+
+<script src="../shared/booking.js"></script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], root=document.documentElement;
+root.classList.add('js');
+const pl=(n,a,b,c)=>n%10==1&&n%100!=11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches, wide=matchMedia('(min-width:900px)');
+
+/* английские фразы */
+const count=t=>t.trim().split(/\s+/).length;
+const story=$$('.story .en').map(el=>({el,n:count(el.textContent),seen:false}));
+const total=story.reduce((s,x)=>s+x.n,0);
+const isRu=()=>root.classList.contains('all-ru');
+const show=(e,ru)=>{e.textContent=ru?e.dataset.ru:e.dataset.en;e.lang=ru?'ru':'en';e.classList.toggle('ru',ru)};
+const role=e=>{if(isRu()){e.removeAttribute('role');e.removeAttribute('tabindex')}else{e.setAttribute('role','button');e.tabIndex=0}};
+const wire=e=>{e.dataset.en=e.textContent;
+  const flip=()=>{if(!isRu())show(e,!e.classList.contains('ru'))};
+  e.onclick=flip;e.onkeydown=k=>{if(k.key=='Enter'||k.key==' '){k.preventDefault();flip()}};
+  show(e,isRu());role(e)};
+$$('.en').forEach(wire);
+$('.tip').append(Object.assign(document.createElement('button'),{type:'button',className:'lnk lang',textContent:'Всё по-русски'}));
+$$('.lang').forEach(b=>b.onclick=()=>{const ru=root.classList.toggle('all-ru');
+  $$('.en').forEach(e=>{show(e,ru);role(e)});
+  $$('.lang').forEach(x=>x.textContent=ru?'С английским':'Всё по-русски');tick()});
+
+/* счётчик слов и восход. Фраза засчитана, если пробыла на экране больше полусекунды: пролистывание не считаем */
+const dawn=$('.dawn'),read=$('.read'),end=$('.end'),hero=$('.go .cta'),book=$('#time'),bar=$('#bar'),sun=$('#sun');
+let wait=false,honest=null;
+const final=(n,seen)=>{const c=$('#count'),ok=n>=15;if(seen&&honest!==null&&ok!=honest)return;honest=ok;
+  c.dataset.en=ok?`You’ve just read ${n} words in English`:`There are ${total} English words above`;
+  c.dataset.ru=ok?`Вы прочитали ${n} ${pl(n,'слово','слова','слов')} по-английски`:`Выше ${total} ${pl(total,'английское слово','английских слова','английских слов')}`;
+  show(c,isRu()||c.classList.contains('ru'))};
+if(still)sun.classList.add('set');
+const tick=()=>{wait=false;const h=innerHeight,ru=isRu();let n=0;
+  story.forEach(x=>{const t=x.el.getBoundingClientRect(),on=t.bottom>0&&t.top<h*.86;
+    if(on)x.el.classList.add('lit');
+    if(on&&!ru&&!x.seen&&!x.timer)x.timer=setTimeout(()=>{x.seen=true;ask()},600);
+    if((!on||ru)&&x.timer){clearTimeout(x.timer);x.timer=0}
+    if(x.seen)n+=x.n});
+  $$('.n').forEach(e=>e.textContent=n);
+  sun.lastChild.textContent=$('#unit').textContent=pl(n,'слово','слова','слов');
+  const r=read.getBoundingClientRect(),e=end.getBoundingClientRect(),b=book.getBoundingClientRect();
+  final(n,e.top<h&&e.bottom>0);
+  const over=ru||!n||e.top<h*.55;
+  if(wide.matches){ /* солнце поднимается вдоль текста и в конце встаёт за спиной */
+    const p=Math.min(1,Math.max(0,(h*.6-r.top)/(r.height-h*.4))),q=still?1:Math.min(1,Math.max(0,(h*.7-e.top)/(h*.6))),d=sun.offsetWidth,s=e.height,
+      low=Math.max(0,e.top+s*.375-h*.13-d/2); /* насколько голова ещё ниже солнца */
+    sun.style.transform=`translate(${-q*(s*.197-d/2)}px,${still?0:(1-p)*h*.62+q*low}px) scale(${1+q*(s*.54/d-1)})`}
+  $('#read-n').hidden=over;$('#read-ru').hidden=!over;
+  sun.firstChild.style.opacity=sun.lastChild.style.opacity=isRu()||still||e.top<h*.42?0:1;
+  bar.classList.toggle('on',hero.getBoundingClientRect().bottom<0&&(b.top>h*.75||b.bottom<h*.35));
+};
+const ask=()=>{if(!wait){wait=true;requestAnimationFrame(tick)}};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
+
+/* лишнее слово */
+const phrase=$('#phrase'),why=$('#why');let miss=0;
+phrase.onclick=e=>{const b=e.target.closest('button');if(!b||phrase.classList.contains('ok'))return;
+  if('x' in b.dataset){phrase.classList.add('ok');b.insertAdjacentHTML('beforeend','<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 40C28 30 60 24 97 17"/></svg>');
+    why.textContent='Верно. Agree само по себе глагол, am ему не нужен. Так разбираем каждую ошибку.'}
+  else{miss++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');why.textContent=miss>1?'Подсказка: в этой фразе два глагола подряд.':'Это слово на месте. Попробуйте другое.'}};
+
+/* Лондон: ночь сменяется утром, пока сцена на экране. Проигрывается один раз за показ */
+const london=$('#london');
+if(!still)new IntersectionObserver(([e])=>{if(e.isIntersecting){if(london.ended||london.paused){if(london.ended)london.currentTime=0;london.play().catch(()=>{})}}else london.pause()},{threshold:.05}).observe(london);
+
+/* цены */
+const names={1:'1 занятие',5:'5 занятий',10:'10 занятий'};
+const line=(what,cost,more,pick)=>{const a=document.createElement('a');a.className='line';a.href='#time';
+  a.innerHTML=`<span class="what"><span>${what}</span></span><span class="cost">${cost}</span><span class="more">${more}</span>`;a.onclick=pick;return a};
+const packs=Stan.packs();
+packs.forEach(p=>{const was=p.isPromo?`<s aria-label="обычно ${Stan.rub(p.regular)}">${Stan.rub(p.regular)}</s> `:'',per=Stan.rub(p.perLesson);
+  const more=p.lessons==1?'Чтобы попробовать.':p.lessons==5?`По ${per} за занятие, срок ${p.weeks}\u00a0недель.`:`По ${per} за занятие, это самая низкая цена. Срок ${p.weeks}\u00a0недель.`;
+  $('#solo').append(line(names[p.lessons],was+Stan.rub(p.price),more,()=>{setKind('trial');setPack(p)}))});
+$('#promo').hidden=!Stan.promo();
+$('#together').append(
+  line('Вдвоём',Stan.rub(Stan.pair.price)+' <small>за двоих</small>',`По ${Stan.rub(Stan.pair.perPerson)} с человека.`,()=>{setPack();setKind('pair')}),
+  line('Группа',Stan.rub(Stan.group.perPerson)+' <small>с человека</small>',`От ${Stan.group.min} до ${Stan.group.max} человек. Набираю сам, можно прийти и своей компанией.`,()=>{setPack();setKind('group')}));
+
+/* запись */
+const form=$('#form'),slots=Stan.slots(),same=Stan.sameZone();
+let kind='trial',day=null,slot=null,want='',pack=null,tried=false;
+const radio=(name,value,html,on)=>{const l=document.createElement('label');l.className='opt';
+  l.innerHTML=`<input type="radio" name="${name}" value="${value}"><span>${html}</span>`;l.firstChild.onchange=on;return l};
+const setHours=()=>{slot=null; /* если в новом дне есть тот же час, он остаётся выбранным, если нет, говорим об этом сразу */
+  $('#hours').replaceChildren(...day.times.map(t=>{const l=radio('slot',t.value,t.label+(same?'':`<small>у вас ${t.local}</small>`),()=>{slot=t;want=t.label;label();error('slot','')});
+    if(t.label==want){l.firstChild.checked=true;slot=t}return l}));
+  error('slot',slot||!want?'':`${day.label} нет ${want}, выберите другое время`);label()};
+slots.forEach((d,i)=>$('#days').append(radio('day',d.iso,`<small>${d.weekday}</small>${d.label}`,()=>{day=d;setHours()})));
+if(slots.length){day=slots[0];$('#days input').checked=true;}
+const slotText=()=>`${day.weekday}, ${day.label}, ${slot.label}`;
+const label=()=>{$('#send').textContent=kind!='trial'?'Отправить заявку':slot?`Записаться на ${slotText()}`:'Записаться'};
+const wishes={pair:'Когда удобно вам обоим',group:'Когда удобно и сколько вас','other-time':'Когда вам удобно'};
+const hints={pair:'Например, по будням после 18:00',group:'Например, нас двое, по выходным','other-time':'Например, по утрам в воскресенье'};
+const setKind=k=>{kind=k;const r=form.elements.kind;[...r].forEach(x=>x.checked=x.value==(k=='other-time'?'trial':k));
+  $('#when').hidden=k!='trial';$('#wish').hidden=k=='trial';$('#back').hidden=k!='other-time';
+  if(k!='trial'){$('#wish label').textContent=wishes[k];$('#note').placeholder=hints[k]}
+  $('#intro').textContent=k=='pair'?'Вдвоём занимаемся 75 минут, онлайн. Напишите, когда удобно, и я отвечу.':k=='group'?'В группе занимаемся 75 минут, онлайн. Напишите, когда удобно, и я отвечу.':'Первое занятие бесплатное, онлайн.';
+  error('note','');if(k=='pair'||k=='group')setPack();label()};
+const packName=()=>pack.lessons==1?'одно занятие':pack.lessons==5?'пакет на пять занятий':'пакет на десять занятий';
+const setPack=p=>{pack=p||null;$('#pack').hidden=!pack;
+  if(pack)$('#pack span').textContent=`Запомнил: вас интересует ${packName()}. Обсудим на бесплатном.`};
+$('#pack button').onclick=()=>{setPack();form.elements.kind[0].focus()};
+[...form.elements.kind].forEach(r=>r.onchange=()=>setKind(r.value));
+$('#other').onclick=()=>{setKind('other-time');$('#note').focus()};
+$('#back').onclick=()=>{setKind('trial');$('#days input:checked').focus()};
+
+const ways={telegram:['Ник в Telegram','@anna','text','в Telegram'],vk:['Ссылка на страницу VK','vk.com/anna','url','в VK'],max:['Номер телефона в MAX','+7 900 000-00-00','tel','в MAX'],phone:['Номер телефона','+7 900 000-00-00','tel','по телефону']};
+let way='telegram';const typed={};
+const setWay=w=>{const c=$('#contact');if(w!=way){typed[way]=c.value;c.value=typed[w]||''}way=w;
+  const [l,p,m]=ways[w];$('#contact-l').textContent=l;c.placeholder=p;c.inputMode=m;c.autocomplete=m=='tel'?'tel':'off';c.autocapitalize='off';c.spellcheck=false;error('contact','')};
+[...form.elements.channel].forEach(r=>r.onchange=()=>setWay(r.value));
+
+const data=()=>({kind,slot:kind=='trial'&&slot?slot.value:undefined,name:$('#name').value,channel:way,contact:$('#contact').value,
+  note:[pack&&`Интересует: ${pack.lessons}`,kind!='trial'&&$('#note').value.trim()].filter(Boolean).join('. ')||undefined,consent:$('#consent').checked});
+function error(k,t){$('#e-'+k).textContent=t||'';if(k!='slot')$('#'+k).setAttribute('aria-invalid',!!t)}
+const fields=['slot','note','name','contact','consent'];
+const errors=()=>{const e=Stan.validate(data());if(kind!='trial'&&$('#note').value.trim().length<3)e.note=kind=='group'?'Напишите, когда удобно и сколько вас':kind=='pair'?'Напишите, когда удобно вам обоим':'Напишите, когда вам удобно';return e};
+const recheck=k=>{if(tried&&$('#e-'+k).textContent)error(k,errors()[k])};
+['note','name','contact'].forEach(k=>$('#'+k).oninput=()=>recheck(k));$('#consent').onchange=()=>recheck('consent');
+
+form.onsubmit=async ev=>{ev.preventDefault();const b=$('#send');if(b.disabled)return;tried=true;
+  const d=data();let bad=errors();
+  if(!Object.keys(bad).length){b.disabled=true;b.textContent='Отправляю';const res=await Stan.submit(d);b.disabled=false;label();bad=res.ok?{}:res.errors}
+  fields.forEach(k=>error(k,bad[k]));const first=fields.find(k=>bad[k]);
+  if(first){(first=='slot'?$('#hours input'):$('#'+first)).focus();return}
+  finish(d)};
+
+function finish(d){const box=$('#done'),trial=d.kind=='trial';box.replaceChildren();
+  const add=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;box.append(e);return e};
+  const h=add('h3'),s=document.createElement('span');s.className='en';h.tabIndex=-1;
+  if(trial){const at=new Date(day.iso+'T12:00:00+03:00'),o={timeZone:'Europe/Moscow'};
+    s.textContent=`See you on ${at.toLocaleDateString('en-GB',{weekday:'long',...o})}, ${at.toLocaleDateString('en-GB',{day:'numeric',month:'long',...o})}`;
+    s.dataset.ru=`До встречи ${day.label}`}
+  else{s.textContent='Talk to you soon';s.dataset.ru='До скорой связи'}
+  h.append(s);wire(s);
+  const what={trial:'Бесплатное занятие',pair:'Заявка на занятия вдвоём',group:'Заявка в группу','other-time':'Бесплатное занятие, время подберём'}[d.kind];
+  add('p',`${what}${trial?`: ${slotText()} по Москве${same?'':` (у вас ${slot.local})`}`:''}. ${d.name.trim()}, связь ${ways[d.channel][3]}: ${d.contact.trim()}.`);
+  if(!trial)add('p',`Ваши пожелания: ${$('#note').value.trim()}`);
+  if(pack)add('p',`Вас интересует ${packName()}, обсудим на бесплатном.`);
+  add('p','Это черновик, запись пока никуда не отправлена.','draft');
+  const p=add('p','Договориться по-настоящему можно уже сейчас: ');const a=document.createElement('a');a.href='https://t.me/conSTANtin277353';a.textContent='напишите мне в Telegram';p.append(a,'.');
+  const b=add('button','Изменить заявку','lnk');b.type='button';b.onclick=()=>{box.hidden=true;form.hidden=false;$('.aside').hidden=false;$('#send').focus()};
+  form.hidden=true;box.hidden=false;$('.aside').hidden=true;
+  h.focus({preventScroll:true});book.scrollIntoView({behavior:still?'auto':'smooth'});ask()}
+
+setHours();setKind('trial');setWay('telegram');tick();
+</script>
+</body>
+</html>
