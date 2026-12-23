@@ -11,3 +11,5 @@
 | fraza/o-life.webp | Наушники, Abdulla Al Muhairi | https://www.flickr.com/photos/57866029@N00/52459692877 | CC0 |
 
 Фото Константина прислал клиент.
+
+`lisy`: лисы, собака и все предметы нарисованы для этого сайта кодом (SVG), по мотивам лис из сторис Константина, сами картинки из сторис не использованы. Шрифты Sofia Sans и Sofia Sans Extra Condensed: Google Fonts, SIL Open Font License.
