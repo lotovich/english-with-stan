@@ -15,7 +15,8 @@
 @font-face{font-family:SSX;src:url(fonts/SSX-rub.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+20BD}
 @font-face{font-family:SS;src:url(fonts/SS-cyrillic.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
 @font-face{font-family:SS;src:url(fonts/SS-latin.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:SS;src:url(fonts/SS-rub.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+20BD}
+@font-face{font-family:SS;src:url(fonts/SS-rub-500.woff2) format("woff2");font-weight:400 649;font-display:swap;unicode-range:U+20BD}
+@font-face{font-family:SS;src:url(fonts/SS-rub-800.woff2) format("woff2");font-weight:650 800;font-display:swap;unicode-range:U+20BD}
 :root{--ink:#2B0E16;--fox:#FF5C12;--cream:#FFF1DC;--dog:#FFC91F;--exams:#FF9CC4;--school:#8FD66A;--travel:#7CC8FF;--talk:#B7A2FF;--self:#5FD6C4;
   --field:var(--dog);--pad:16px;--fs:min(calc((100vw - 32px)/3.42),11svh);--barH:66px}
 [data-goal=exams]{--field:var(--exams)}[data-goal=school]{--field:var(--school)}[data-goal=travel]{--field:var(--travel)}[data-goal=talk]{--field:var(--talk)}[data-goal=self]{--field:var(--self)}
@@ -104,6 +105,7 @@ h1{font-size:var(--fs);line-height:.83}h1 span,h1 i{display:block;white-space:no
 .row .sum{font:900 44px/1 SSX;white-space:nowrap}.row s{font:500 18px/1 SS;margin-right:4px}
 .row .meta{grid-column:1/-1;max-width:30em}
 .fmt .btn{width:100%;margin-top:10px}
+.paid{padding:26px var(--pad) 0}.paid a{display:inline-flex;align-items:center;min-height:48px;font-weight:750}
 
 /* запись */
 .book{margin-top:72px;background:var(--field);transition:background .4s;padding:56px var(--pad) 60px;position:relative}
@@ -145,6 +147,7 @@ details p{padding:0 34px 20px 0;max-width:36em}
 .bar :focus-visible{outline-color:#fff}.bar.off{transform:translateY(100%);visibility:hidden}
 
 @media (min-width:700px) and (max-width:1079px){:root{--pad:32px;--fs:min(calc((100vw - 64px)/3.42),13svh)}.thing{--k:1.6;height:150px;width:calc(150px*var(--r));margin-left:calc(150px*var(--r)/-2)}.fox{width:430px;margin-left:-218px;bottom:74px}.pic{margin-inline:0}}
+@media (min-width:700px) and (max-width:1079px) and (max-height:820px){:root{--fs:min(calc((100vw - 64px)/3.42),9svh)}.thing{height:110px;width:calc(110px*var(--r));margin-left:calc(110px*var(--r)/-2)}.fox{width:320px;margin-left:-162px;bottom:52px}.me{margin-bottom:6px}}
 @media (min-width:1080px){
   :root{--pad:clamp(36px,3.4vw,72px);--fs:min(calc((100vw - var(--pad)*2)/6.72),25svh);--barH:0px}
   body{font-size:20px;padding-bottom:0}.bar{display:none}
@@ -175,6 +178,7 @@ details p{padding:0 34px 20px 0;max-width:36em}
   .pack{height:230px}.pack svg{height:214px;width:163px}.pack.many svg{height:176px;width:134px;margin-inline:-14px}.pack.many svg:first-child{margin-right:10px}
   .solo .row .sum{font-size:64px}.solo .row b{font-size:26px}.row:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.18em}
   .fmt .btn{width:auto;align-self:flex-start;margin-top:18px}
+  .paid{grid-column:1/-1;padding-top:40px}
   .book{margin-top:120px;padding:120px var(--pad);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:80px}
   .wait{display:block;position:sticky;top:60px;align-self:start}.wait .big{font-size:clamp(90px,8.8vw,150px)}.wait svg{width:min(100%,330px);margin-top:36px}
   #form h2{font-size:clamp(54px,4.6vw,76px)}
@@ -302,6 +306,7 @@ details p{padding:0 34px 20px 0;max-width:36em}
   <article class="fmt solo"><div class="pack" aria-hidden="true"><svg viewBox="0 0 380 500"><use href="#sit-glasses"/></svg></div><h3 lang="en">One fox</h3><p class="sub">Один на один, <span data-min="solo"></span> минут</p><p class="note" id="promo"></p><div class="rows" id="packs"></div><a class="btn" href="#book" data-k="solo">Начать с бесплатного занятия</a></article>
   <article class="fmt"><div class="pack" aria-hidden="true"><svg viewBox="0 0 380 500"><use href="#sit-glasses"/></svg><svg class="flip" viewBox="0 0 380 500"><use href="#sit-bow"/></svg></div><h3 lang="en">Two foxes</h3><p class="sub">В паре, <span data-min="pair"></span> минут</p><div class="rows"><a class="row" href="#book" data-k="pair"><b>За двоих</b><span class="sum" id="pPair"></span><span class="meta" id="pPairMeta"></span></a></div></article>
   <article class="fmt"><div class="pack many" aria-hidden="true"><svg viewBox="0 0 380 500"><use href="#sit-glasses"/></svg><svg class="flip" viewBox="0 0 380 500"><use href="#sit-bow"/></svg><svg class="flip" viewBox="0 0 380 500"><use href="#sit-none"/></svg><svg class="flip maybe" viewBox="0 0 380 500"><use href="#sit-none"/></svg><svg class="flip maybe" viewBox="0 0 380 500"><use href="#sit-none"/></svg></div><h3 lang="en">A skulk of foxes</h3><p class="sub">Мини-группа от 3 до 5 человек, <span data-min="group"></span> минут</p><p class="note"><span lang="en">Skulk</span> по-английски и есть компания лис.</p><div class="rows"><a class="row" href="#book" data-k="group"><b>С человека</b><span class="sum" id="pGroup"></span><span class="meta">Группу набираю сам, можно прийти и своей компанией.</span></a></div></article>
+  <p class="paid">Уже занимаетесь? <a href="pay.html">Оплатить занятия</a></p>
 </section>
 
 <section class="book" id="book">
