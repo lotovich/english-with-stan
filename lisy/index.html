@@ -137,7 +137,7 @@ details p{padding:0 34px 20px 0;max-width:36em}
 
 .foot{background:var(--fox);padding:54px var(--pad) 0;overflow:clip}
 .foot .big{font-size:clamp(66px,19vw,190px)}
-.foot p{margin-top:14px;max-width:26em}.foot a{display:inline-flex;align-items:center;min-height:48px;font-weight:750}
+.foot p{margin-top:14px;max-width:26em}.foot a+a{margin-left:26px}.foot a{display:inline-flex;align-items:center;min-height:48px;font-weight:750}
 .foot svg{width:min(88%,560px);margin:26px 0 0 auto;overflow:visible}
 
 .bar{position:fixed;inset:auto 0 0;z-index:20;height:calc(var(--barH) + env(safe-area-inset-bottom));padding:0 8px env(safe-area-inset-bottom) var(--pad);background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:transform .25s,visibility .25s}
@@ -290,12 +290,12 @@ details p{padding:0 34px 20px 0;max-width:36em}
 <section class="who" id="who">
   <h2>Занятия веду я, а&nbsp;не&nbsp;лиса</h2>
   <div class="pic"><img src="field.webp" width="860" height="930" loading="lazy" alt="Константин смеётся, за ним поле и низкое солнце"><svg viewBox="0 0 380 500" aria-hidden="true"><use href="#sit-glasses"/></svg></div>
-  <div class="txt"><p>Меня зовут Константин. Я студент НГЛУ им. Добролюбова в Нижнем Новгороде, программа <span lang="en">English for Cross-cultural Communication</span>. Сам учусь на английском. Преподаю на онлайн-платформе «Оксфорд», это не университет.</p><p>Можем провести занятие целиком на английском. Станет трудно, перейдём на русский.</p></div>
+  <div class="txt"><p>Меня зовут Константин. Я студент НГЛУ им. Добролюбова в Нижнем Новгороде, программа <span lang="en">English for Cross-cultural Communication</span>. Сам учусь на английском. Преподаю на онлайн-платформе «Оксфорд».</p><p>Можем провести занятие целиком на английском. Станет трудно, перейдём на русский.</p></div>
   <div class="free"><h3>Первый прыжок бесплатный</h3><p>Познакомимся, и я определю ваш уровень. Потом составлю план под вашу цель, а по дороге будем его править.</p></div>
 </section>
 
 <svg class="fur" viewBox="0 0 400 58" preserveAspectRatio="none" aria-hidden="true"><path id="furp" fill="currentColor" d="M0 58 V30 L14 12 L30 34 L52 4 L66 30 L84 16 L98 38 L124 0 L140 32 L158 18 L170 36 L196 8 L214 34 L230 14 L248 40 L270 2 L288 30 L304 16 L322 36 L346 6 L360 32 L378 14 L400 34 V58 Z"/></svg>
-<section class="review" aria-label="Отзыв"><blockquote>Отличный преподаватель) Объясняет все очень понятно и простым языком. Уроки проходят продуктивно, задания интересные и современные, помогают реально разобраться в теме. Заниматься комфортно и есть индивидуальный подход)</blockquote><p>Отзыв ученика</p></section>
+<section class="review" aria-label="Отзыв"><blockquote>Отличный преподаватель) Объясняет все очень понятно и простым языком. Уроки проходят продуктивно, задания интересные и современные, помогают реально разобраться в теме. Заниматься комфортно и есть индивидуальный подход)</blockquote><p>Вика, ученица</p></section>
 <svg class="fur dn" viewBox="0 0 400 58" preserveAspectRatio="none" aria-hidden="true"><use href="#furp"/></svg>
 
 <section class="price" id="price"><h2>Сколько лис, столько учеников</h2>
@@ -316,7 +316,7 @@ details p{padding:0 34px 20px 0;max-width:36em}
     <p class="info" id="kindNote" hidden></p>
     <div class="field" id="noteBox" hidden><label for="note" id="noteLabel">Когда вам удобно</label><textarea id="note" rows="2"></textarea></div>
     <div class="field"><label for="name">Как вас зовут</label><input id="name" type="text" maxlength="40" autocomplete="name" aria-describedby="e-name"><p class="err" id="e-name" role="alert"></p></div>
-    <fieldset><legend>Где вам ответить</legend><div class="opts" style="--n:4" id="channels"></div></fieldset>
+    <fieldset><legend>Где вам ответить</legend><div class="opts" id="channels"></div></fieldset>
     <div class="field"><label for="contact" id="contactLabel">Номер телефона</label><input id="contact" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="e-contact"><p class="err" id="e-contact" role="alert"></p></div>
     <label class="check"><input type="checkbox" id="consent" aria-describedby="e-consent"><span>Разрешаю использовать имя и контакт, чтобы ответить на мою заявку</span></label><p class="err" id="e-consent" role="alert"></p>
     <button class="btn" type="submit" id="send">Записаться</button>
@@ -344,12 +344,12 @@ const GOALS = {
   school: { ob: 'books', en: 'the homework', ru: 'Школа', acc: 'домашку', first: 'Найдём пробелы и закроем их.', help: 'Пробелы, оценки, ближайшая контрольная.', say: 'школы' },
   travel: { ob: 'barrier', en: 'every border', ru: 'Поездки', acc: 'любую границу', first: 'Отрепетируем разговоры в дороге.', help: 'Разговоры в дороге и живые акценты, от Шотландии до Австралии.', say: 'поездок' },
   talk: { ob: 'bubble', en: 'the awkward silence', ru: 'Общение', acc: 'неловкую паузу', first: 'Говорить начнём на первом же занятии.', help: 'Говорим с первого занятия. Ошибаться нормально.', say: 'общения' },
-  self: { ob: 'wall', en: 'the language barrier', ru: 'Для себя', acc: 'языковой барьер', first: 'Скажете, где он мешает, и составим план.', help: 'Для работы, учёбы или просто потому, что давно хотели.', say: 'себя' },
+  self: { ob: 'wall', en: 'the language barrier', ru: 'Для себя', acc: 'языковой барьер', first: 'Найдём, что мешает говорить, и уберём.', help: 'Для работы, учёбы или просто потому, что давно хотели.', say: 'себя' },
 };
 const OB = {"dog": "0 0 460 170", "clock": "0 0 220 240", "books": "0 0 300 220", "barrier": "0 0 520 220", "bubble": "0 0 320 210", "wall": "0 0 300 219"};
 const use = k => `<svg viewBox="${OB[k]}"><use href="#ob-${k}"/></svg>`, ratio = k => { const [, , w, h] = OB[k].split(' '); return w / h; };
 const KINDS = { solo: 'Один на один', pair: 'В паре', group: 'Мини-группа' };
-const CH = { phone: ['Телефон', 'Номер телефона', 'tel', 'tel'], telegram: ['Telegram', 'Ваш ник в Telegram', 'text', 'off'], vk: ['VK', 'Ссылка на вашу страницу VK', 'text', 'off'], max: ['MAX', 'Номер телефона в MAX', 'tel', 'tel'] };
+const CH = { phone: ['Телефон', 'Номер телефона', 'tel', 'tel'], telegram: ['Telegram', 'Ваш ник в Telegram', 'text', 'off'], vk: ['VK', 'Ссылка на вашу страницу VK', 'text', 'off'] };
 const st = { goal: null, kind: 'solo', day: 0, slot: null, pack: null, channel: 'phone' }, days = S.slots();
 
 /* разметка из данных */
@@ -399,14 +399,23 @@ const setGoal = async (g, from) => {
   put(); [fox, thing].forEach(e => e.getAnimations().forEach(a => a.cancel())); enter();
 };
 
-/* лиса на дорожках привязана к прокрутке */
-const lanes = $$('.lane').map(l => ({ run: l.querySelector('.run'), fx: l.querySelector('.fx') })); let ask = false;
-const tick = () => { ask = false; const vh = innerHeight; if (calm.matches) return;
-  lanes.map(l => [l, l.run.getBoundingClientRect()]).forEach(([l, r]) => { if (r.bottom < -80 || r.top > vh + 80) return;
-    const c = (r.top + r.height / 2) / vh, p = Math.max(-1, Math.min(1, (.56 - c) / .3)), half = r.width / 2 + 200;
-    l.fx.style.transform = `translate3d(${p * half}px,${p * p * r.height * .5}px,0) rotate(${p * 24}deg)`; }); };
+/* лиса на дорожках: прыгает в своём темпе, листают вверх, разворачивается и прыгает обратно */
+const HOP = 2300, lanes = $$('.lane').map(l => ({ run: l.querySelector('.run'), fx: l.querySelector('.fx'), side: -1, busy: false }));
+/* разбег быстрый, над препятствием лиса почти зависает */
+const pose = (l, u, dir) => { const v = 2 * u - 1, p = dir * (.62 * v ** 3 + .38 * v), half = l.run.clientWidth / 2 + l.fx.offsetWidth * .62;
+  return `translate3d(${p * half}px,${p * p * l.run.clientHeight * .5}px,0) rotate(${p * 22}deg) scaleX(${dir})`; };
+const rest = l => { l.fx.style.transform = pose(l, l.side < 0 ? 0 : 1, 1); };
+const hop = (l, dir) => { l.busy = true; l.side = dir;
+  l.fx.animate(Array.from({ length: 25 }, (_, i) => ({ transform: pose(l, i / 24, dir) })), { duration: HOP }).onfinish = () => { l.busy = false; }; rest(l); };
+let ask = false, lastY = scrollY;
+const tick = () => { ask = false; if (calm.matches) return; const vh = innerHeight, dy = scrollY - lastY; lastY = scrollY;
+  lanes.map(l => [l, l.run.getBoundingClientRect()]).forEach(([l, r]) => { if (l.busy) return;
+    if (r.top > vh || r.bottom < 0) { const side = r.top > vh ? -1 : 1; if (side !== l.side) { l.side = side; rest(l); } return; }
+    const c = (r.top + r.height / 2) / vh;
+    if (dy > 0 && l.side < 0 && c < .74) hop(l, 1); else if (dy < 0 && l.side > 0 && c > .2) hop(l, -1); }); };
 const poke = () => { if (!ask) { ask = true; requestAnimationFrame(tick); } };
-addEventListener('scroll', poke, { passive: true }); addEventListener('resize', () => { fit(); poke(); });
+if (!calm.matches) lanes.forEach(rest);
+addEventListener('scroll', poke, { passive: true }); addEventListener('resize', () => { fit(); if (!calm.matches) lanes.forEach(l => l.busy || rest(l)); });
 
 /* форма */
 const setErr = (k, m = '') => { $('#e-' + k).textContent = m; const n = $({ name: '#name', contact: '#contact', consent: '#consent', slot: '#times' }[k]); n.closest('.field,.check,#slotBox').classList.toggle('isBad', !!m); m ? n.setAttribute('aria-invalid', 'true') : n.removeAttribute('aria-invalid'); };
@@ -415,7 +424,7 @@ const draw = () => { const solo = st.kind === 'solo', other = $('#other').checke
   $('#title').textContent = { solo: 'Запись на бесплатное занятие', pair: 'Заявка на занятия в паре', group: 'Заявка в мини-группу' }[st.kind];
   $('#kindNote').hidden = solo; $('#kindNote').textContent = st.kind === 'pair' ? 'Время для пары подбираем вместе. Оставьте контакт, я напишу.' : 'Группу набираю сам и напишу, когда соберутся хотя бы трое. Если у вас своя компания, скажите, сколько вас.';
   $('#noteBox').hidden = solo && !other; $('#noteLabel').textContent = st.kind === 'group' ? 'Когда удобно и сколько вас, если знаете' : 'Когда вам удобно';
-  $('#pack').hidden = !(solo && st.pack); if (st.pack) $('#pack').innerHTML = `Запомнил: вас интересует ${st.pack === 1 ? '1 занятие' : `пакет на ${st.pack} занятий`}. Обсудим после бесплатного. <button type="button" class="link" id="unpack">Убрать</button>`; };
+  $('#pack').hidden = !(solo && st.pack); if (st.pack) $('#pack').innerHTML = `Запомнил: вас интересует ${st.pack === 1 ? '1 занятие' : `пакет на ${st.pack} занятий`}. Обсудим после бесплатного урока. <button type="button" class="link" id="unpack">Убрать</button>`; };
 const setKind = k => { st.kind = k; if (k !== 'solo') $('#other').checked = false; draw(); };
 $('#picks').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setGoal(b.dataset.g, b); });
 $('#price').addEventListener('click', e => { const a = e.target.closest('[data-k]'); if (!a) return; if (a.dataset.k === 'solo') st.pack = +a.dataset.pack || null; setKind(a.dataset.k); $('#done').hidden = true; $('#form').hidden = false; });
